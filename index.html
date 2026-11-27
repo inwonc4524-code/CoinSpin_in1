@@ -5,24 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>COIN SPIN</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#1d1a3a">
+<meta name="theme-color" content="#ffbfe0">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
+  @font-face { font-family:"CoinPixel"; src:url(data:font/ttf;base64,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yGT+DGRkyAGOaGhoaGRoaGhoAAAAAAAEADYAAQAAAAAAAQAJAAAAAQAAAAAAAgAHAAkAAwABBAkAAQASABAAAwABBAkAAgAOACJDb2luUGl4ZWxSZWd1bGFyAEMAbwBpAG4AUABpAHgAZQBsAFIAZQBnAHUAbABhAHIAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFwAAAADAQIBAwEEAQUBBgEHAQgBCQEKAQsBDAENAQ4BDwEQAREBEgETARQBFQEWARcBGAEZARoBGwEcAR0BHgEfASABIQEiASMBJAElASYBJwEoASkBKgErASwBLQEuAS8BMAExATIBMwE0ATUBNgE3ATgBOQE6ATsBPAE9AT4BPwFAAUEBQgFDAUQBRQFGAUcBSAFJAUoBSwFMAU0BTgFPAVABUQFSAVMBVAFVAVYBVwFYAVkBWgFbBXUwMDQxBXUwMDQyBXUwMDQzBXUwMDQ0BXUwMDQ1BXUwMDQ2BXUwMDQ3BXUwMDQ4BXUwMDQ5BXUwMDRBBXUwMDRCBXUwMDRDBXUwMDREBXUwMDRFBXUwMDRGBXUwMDUwBXUwMDUxBXUwMDUyBXUwMDUzBXUwMDU0BXUwMDU1BXUwMDU2BXUwMDU3BXUwMDU4BXUwMDU5BXUwMDVBBXUwMDYxBXUwMDYyBXUwMDYzBXUwMDY0BXUwMDY1BXUwMDY2BXUwMDY3BXUwMDY4BXUwMDY5BXUwMDZBBXUwMDZCBXUwMDZDBXUwMDZEBXUwMDZFBXUwMDZGBXUwMDcwBXUwMDcxBXUwMDcyBXUwMDczBXUwMDc0BXUwMDc1BXUwMDc2BXUwMDc3BXUwMDc4BXUwMDc5BXUwMDdBBXUwMDMwBXUwMDMxBXUwMDMyBXUwMDMzBXUwMDM0BXUwMDM1BXUwMDM2BXUwMDM3BXUwMDM4BXUwMDM5BXUwMDJFBXUwMDJDBXUwMDNBBXUwMDNCBXUwMDIxBXUwMDNGBXUwMDI3BXUwMDIyBXUwMDJEBXUwMDJCBXUwMDNEBXUwMDJGBXUwMDI4BXUwMDI5BXUwMDVCBXUwMDVEBXUwMDI1BXUwMDIzBXUwMDJBBXUwMDVGBXUwMDNDBXUwMDNFBXUwMDI2BXUwMEI3BXUwMEQ3BXUyMTkwBXUyMTkyBXUwMDdFAAA=) format("truetype"); font-display:block; }
   :root { --gold:#ffd23f; --gold-d:#e08a1e; --ink:#1e1816; --bg1:#1b1838; --bg2:#2c2560; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html,body { margin:0; height:100%; }
   body {
     background: radial-gradient(ellipse at 50% 40%, var(--bg2), var(--bg1) 70%);
-    color:#f4ecff; font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color:#f4ecff; font-family: "CoinPixel", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     overflow:hidden; user-select:none; -webkit-user-select:none; overscroll-behavior:none;
   }
   .app { position:relative; height:100%; max-width:520px; margin:0 auto; display:flex; flex-direction:column; }
   header { padding:16px 16px 0; display:flex; justify-content:space-between; align-items:center; gap:8px; }
-  h1 { font-family:"Press Start 2P", monospace; font-size:13px; margin:0; color:var(--gold); text-shadow:2px 2px 0 var(--ink); letter-spacing:1px; }
+  h1 { font-family:"CoinPixel", system-ui, sans-serif; font-size:13px; margin:0; color:var(--gold); text-shadow:2px 2px 0 var(--ink); letter-spacing:1px; }
   .toggles { display:flex; gap:6px; }
   .tg { font:600 12px/1 inherit; font-family:inherit; color:#f4ecff; background:#ffffff14; border:2px solid #ffffff33; border-radius:8px; padding:7px 9px; cursor:pointer; }
   .tg[aria-pressed="false"] { opacity:.45; text-decoration:line-through; }
@@ -30,7 +29,7 @@
   canvas { position:absolute; inset:0; width:100%; height:100%; image-rendering:pixelated; cursor:grab; touch-action:none; }
   canvas:active { cursor:grabbing; }
   .hud { position:absolute; left:0; right:0; top:10px; text-align:center; pointer-events:none; }
-  .rpm { flex:1; text-align:center; font-family:"Press Start 2P", monospace; font-size:10px; color:#cfc4ff; opacity:.85; white-space:nowrap; }
+  .rpm { flex:1; text-align:center; font-family:"CoinPixel", system-ui, sans-serif; font-size:10px; color:#cfc4ff; opacity:.85; white-space:nowrap; }
   h1, .toggles { flex:none; }
   @media (max-width:400px) { h1 { font-size:11px; } .rpm { font-size:8px; } .tg { font-size:11px; padding:6px 7px; } header { padding:14px 12px 0; } }
   .hint { position:absolute; left:0; right:0; bottom:18px; text-align:center; font-size:14px; color:#d9d0ff; pointer-events:none; transition:opacity .4s; }
@@ -44,9 +43,9 @@
   }
   .result.show { opacity:1; transform:translate(-50%,0) scale(1); pointer-events:auto; }
   .tier { display:inline-block; font-weight:800; font-size:12px; padding:3px 10px; border-radius:99px; background:#ffffff1a; margin-bottom:8px; }
-  .serial { font-family:"Press Start 2P", monospace; font-size:15px; color:var(--gold); text-shadow:2px 2px 0 var(--ink); margin:2px 0 6px; word-break:break-all; }
+  .serial { font-family:"CoinPixel", system-ui, sans-serif; font-size:15px; color:var(--gold); text-shadow:2px 2px 0 var(--ink); margin:2px 0 6px; word-break:break-all; }
   .of { font-size:12px; color:#b8aee8; }
-  #rWord, #dWord { margin-bottom:6px; }
+  #rWord, #dWord { margin-bottom:6px; } #rWord:empty, #dWord:empty { display:none; }
   .why { font-size:12px; color:#e6ddff; margin-top:6px; min-height:14px; }
   .again { margin-top:10px; font:700 14px inherit; font-family:inherit; color:var(--ink); background:var(--gold); border:none; border-radius:10px; padding:10px 18px; box-shadow:0 3px 0 var(--gold-d); cursor:pointer; }
   .again:active { transform:translateY(2px); box-shadow:0 1px 0 var(--gold-d); }
@@ -61,12 +60,12 @@
     transform:translateY(100%); transition:transform .32s cubic-bezier(.2,.9,.3,1); visibility:hidden; }
   .vault.open { transform:none; visibility:visible; }
   .vhead { display:flex; justify-content:space-between; align-items:center; padding:16px 16px 8px; }
-  .vhead h2 { font-family:"Press Start 2P", monospace; font-size:13px; margin:0; color:var(--gold); text-shadow:2px 2px 0 var(--ink); }
+  .vhead h2 { font-family:"CoinPixel", system-ui, sans-serif; font-size:13px; margin:0; color:var(--gold); text-shadow:2px 2px 0 var(--ink); }
   .vclose { font-size:16px; color:#f4ecff; background:#ffffff14; border:2px solid #ffffff33; border-radius:8px; width:36px; height:36px; cursor:pointer; }
   .vsum { padding:0 16px; font-size:12px; color:#b8aee8; }
   .chips { display:flex; gap:6px; padding:10px 16px 6px; flex-wrap:wrap; }
   .chip { font:700 12px inherit; font-family:inherit; border-radius:99px; padding:6px 10px; cursor:pointer; background:#ffffff10; border:2px solid #ffffff26; color:#e6ddff; }
-  .chip b { font-family:"Press Start 2P", monospace; font-size:9px; margin-left:4px; }
+  .chip b { font-family:"CoinPixel", system-ui, sans-serif; font-size:9px; margin-left:4px; }
   .chip.on { background:var(--c, #ffd23f)33; border-color:var(--c, #ffd23f); color:var(--c, #ffd23f); }
   .vsort { display:flex; gap:12px; padding:4px 16px 10px; font-size:12px; }
   .vsort button { background:none; border:none; color:#8f86c4; font:inherit; font-size:12px; cursor:pointer; padding:2px 0; }
@@ -75,9 +74,9 @@
     display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; padding:0 12px 20px; align-content:start; }
   .cell { position:relative; background:#0f0c24cc; border:2px solid var(--c); border-radius:10px; padding:10px 4px 8px; text-align:center; cursor:pointer; color:inherit; font:inherit; }
   .cell img { width:44px; height:44px; image-rendering:pixelated; display:block; margin:0 auto 6px; }
-  .cell .no { font-family:"Press Start 2P", monospace; font-size:7px; color:#f4ecff; word-break:break-all; line-height:1.5; }
+  .cell .no { font-family:"CoinPixel", system-ui, sans-serif; font-size:7px; color:#f4ecff; word-break:break-all; line-height:1.5; }
   .cell .tg2 { position:absolute; top:4px; left:6px; font-size:10px; font-weight:800; color:var(--c); }
-  .cell.new::after { content:"NEW"; position:absolute; top:4px; right:5px; font-family:"Press Start 2P", monospace; font-size:6px; color:var(--ink); background:var(--gold); padding:2px 3px; border-radius:3px; }
+  .cell.new::after { content:"NEW"; position:absolute; top:4px; right:5px; font-family:"CoinPixel", system-ui, sans-serif; font-size:6px; color:var(--ink); background:var(--gold); padding:2px 3px; border-radius:3px; }
   .vempty { grid-column:1/-1; text-align:center; color:#a89fd6; font-size:13px; padding:40px 10px; line-height:1.7; }
   .more { grid-column:1/-1; }
   .vdetail { position:absolute; inset:0; z-index:5; background:#0a0818dd; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity .2s; }
@@ -92,10 +91,10 @@
   .scard { width:min(86%, 320px); background:#120f28; border:3px solid var(--gold); border-radius:14px; box-shadow:0 0 0 3px var(--ink), 0 10px 40px #0008; padding:14px 16px 16px; transform:scale(.92); transition:transform .25s cubic-bezier(.2,1.6,.4,1); }
   .settings.open .scard { transform:none; }
   .shead { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
-  .shead h2 { font-family:"Press Start 2P", monospace; font-size:12px; margin:0; color:var(--gold); text-shadow:2px 2px 0 var(--ink); }
+  .shead h2 { font-family:"CoinPixel", system-ui, sans-serif; font-size:12px; margin:0; color:var(--gold); text-shadow:2px 2px 0 var(--ink); }
   .srow { padding:12px 2px 10px; border-top:2px solid #ffffff14; }
   .slab { display:flex; justify-content:space-between; align-items:center; font-size:15px; font-weight:700; margin-bottom:10px; }
-  .slab b { font-family:"Press Start 2P", monospace; font-size:11px; color:var(--gold); min-width:40px; text-align:right; }
+  .slab b { font-family:"CoinPixel", system-ui, sans-serif; font-size:11px; color:var(--gold); min-width:40px; text-align:right; }
   .rng { -webkit-appearance:none; appearance:none; width:100%; height:28px; background:transparent; margin:0; touch-action:pan-x; cursor:pointer; }
   .rng::-webkit-slider-runnable-track { height:10px; border-radius:2px; border:2px solid var(--ink);
     background:linear-gradient(90deg, var(--gold) 0 var(--p,100%), #ffffff22 var(--p,100%) 100%); }
@@ -151,12 +150,90 @@
   .fb { font:700 12px inherit; font-family:inherit; color:#8e8e98; background:#2a2a2f; border:1px solid #34343a; border-radius:99px; padding:7px 16px; cursor:pointer; }
   .fb:active { background:#323238; }
   .fbtns .fb { min-width:66px; }
+
+  /* ---------- 공주풍 보관함 (같은 레이아웃, 컬러만) ---------- */
+  .vault { background:
+      radial-gradient(circle at 18% 8%, #ffffffcc 0 2px, transparent 3px),
+      radial-gradient(circle at 82% 14%, #ffffffaa 0 1.5px, transparent 3px),
+      radial-gradient(circle at 70% 60%, #ffffff99 0 1.5px, transparent 3px),
+      radial-gradient(circle at 12% 78%, #ffffffaa 0 2px, transparent 3px),
+      radial-gradient(ellipse at 50% 0%, #ffeaf5, #ffbfe0 38%, #dcbcff 72%, #c4c8ff); color:#6e3a6a; }
+  .vhead h2 { color:#ff4b9e; text-shadow:2px 2px 0 #fff, 4px 4px 0 #f39ccb; }
+  .vsum { color:#a24a92; }
+  .vault .chip { background:#ffffffb3; border-color:#f39ccb; color:#d0418f; }
+  .vault .chip.on { background:#ff78b8; border-color:#ff4b9e; color:#fff; }
+  .vault .vsort button { color:#bd7fb5; }
+  .vault .vsort button.on { color:#ff4f9e; }
+  .vault .cell { background:linear-gradient(180deg, #ffffff, #ffe4f4); border:2px solid #f48cc2; box-shadow:0 3px 0 #d9a2ef; }
+  .vault .cell .no { color:#7b3d74; }
+  .vault .cell .tg2 { color:#d65a9d; }
+  .vault .cell.new::after { background:#ff6fb0; color:#fff; }
+  .vault .vempty { color:#b0609f; }
+  .vault .ghost { color:#d0418f; background:#ffffffb3; border-color:#f39ccb; }
+  .vault .mini { background:#ffffffd9; border:1px solid #f095c4; color:#d0609e; }
+  .vault .mini span { filter:grayscale(1) sepia(1) hue-rotate(290deg) saturate(2.5); }
+  #vConfirm { background:#5a2a5a66; }
+  #vConfirm .dcard { background:#fff8fc; border-color:#ff78b8; box-shadow:0 0 0 3px #fff, 0 10px 40px #7a3d7444; color:#6e3a6a; }
+  #vConfirm .ctitle { color:#ff4f9e; }
+  #vConfirm .cmsg { color:#7b4a74; }
+  #vConfirm .ghost { color:#d0418f; background:#fff; border-color:#f39ccb; }
+  #vConfirm .again.danger { background:#ff6fb0; box-shadow:0 3px 0 #d4458a; color:#fff; }
+  /* ---------- 피젯 화면: 코인마다 어울리는 깊은 공주풍 배경 ---------- */
+  .vdetail.full { background:
+      radial-gradient(circle at 18% 8%, #ffffffcc 0 2px, transparent 3px),
+      radial-gradient(circle at 82% 14%, #ffffffaa 0 1.5px, transparent 3px),
+      radial-gradient(circle at 70% 60%, #ffffff99 0 1.5px, transparent 3px),
+      radial-gradient(circle at 12% 78%, #ffffffaa 0 2px, transparent 3px),
+      radial-gradient(ellipse at 50% 0%, #ffeaf5, #ffbfe0 38%, #dcbcff 72%, #c4c8ff); transition:opacity .2s; }
+  .finfo .tier, .finfo .cname, .finfo .of, .finfo .why, .finfo .when { color:#a24a92 !important; }
+  .finfo .serial { color:#ff4b9e; text-shadow:2px 2px 0 #fff, 3px 3px 0 #f39ccb; }
+  .fb { color:#d0418f; background:#ffffffd9; border:1px solid #f095c4; }
+  .fb:active { background:#ffe6f3; }
+
+  /* ---------- 메인(뽑기) 화면도 보관함과 같은 공주풍 컬러 ---------- */
+  body { background:
+      radial-gradient(circle at 18% 8%, #ffffffcc 0 2px, transparent 3px),
+      radial-gradient(circle at 82% 14%, #ffffffaa 0 1.5px, transparent 3px),
+      radial-gradient(circle at 70% 60%, #ffffff99 0 1.5px, transparent 3px),
+      radial-gradient(circle at 12% 78%, #ffffffaa 0 2px, transparent 3px),
+      radial-gradient(ellipse at 50% 0%, #ffeaf5, #ffbfe0 38%, #dcbcff 72%, #c4c8ff); color:#6e3a6a; }
+  h1 { color:#ff4b9e; text-shadow:2px 2px 0 #fff, 4px 4px 0 #f39ccb; }
+  .hint { color:#a24a92; } .hint b { color:#ff4f9e; }
+  .note { color:#b0609f; }
+  .bnav .tg { color:#d0418f; background:#ffffffd9; border:2px solid #f095c4; box-shadow:0 3px 0 #d9a2ef; }
+  .result { background:#fff8fcf2; border-color:#ff78b8; box-shadow:0 0 0 3px #fff, 0 10px 40px #7a3d7444; }
+  .result .tier { background:#ffe3f1; color:#d65a9d !important; }
+  .result .serial { color:#ff4b9e; text-shadow:2px 2px 0 #fff, 3px 3px 0 #f39ccb; }
+  .result .of, .result .why { color:#a24a92; }
+  .result .again { background:#ff6fb0; color:#fff; box-shadow:0 3px 0 #d4458a; }
+  .result .ghost { color:#d0418f; background:#fff; border-color:#f39ccb; }
+  .settings { background:#5a2a5a55; }
+  .scard { background:#fff8fc; border-color:#ff78b8; box-shadow:0 0 0 3px #fff, 0 10px 40px #7a3d7444; color:#6e3a6a; }
+  .shead h2 { color:#ff4b9e; text-shadow:2px 2px 0 #fff, 3px 3px 0 #f39ccb; }
+  .scard .vclose { color:#d0418f; background:#fff; border-color:#f39ccb; }
+  .srow { border-top-color:#f6d3e8; }
+  .slab b { color:#ff4b9e; }
+  .snote { color:#b0609f; }
+  .rng::-webkit-slider-runnable-track { border-color:#d0418f; background:linear-gradient(90deg, #ff78b8 0 var(--p,100%), #f3dbea var(--p,100%) 100%); }
+  .rng::-webkit-slider-thumb { background:#fff; border-color:#d0418f; box-shadow:0 3px 0 #e8a2c8; }
+
+  /* ---------- 직접 만든 도트 글꼴: 글자 크기를 도트가 또렷한 배수로 ---------- */
+  h1, .vhead h2 { font-size:20px !important; letter-spacing:0; }
+  .shead h2 { font-size:20px !important; }
+  .serial, .finfo .serial, .dcard .serial { font-size:20px !important; letter-spacing:0; }
+  .cell .no { font-size:10px !important; line-height:1.3; }
+  .cell.new::after { font-size:10px !important; padding:1px 3px; }
+  .chip b { font-size:10px !important; }
+  .slab b { font-size:20px !important; }
+  header:has(h1.logo) { justify-content:flex-start; position:absolute; top:0; left:0; right:0; z-index:3; pointer-events:none; }
+  h1.logo { line-height:0; margin:-4px 0 -4px -4px; text-shadow:none; }
+  h1.logo img { height:160px; width:auto; image-rendering:pixelated; display:block; }
 </style>
 </head>
 <body>
 <div class="app">
   <header>
-    <h1>COIN SPIN</h1>
+    <h1 class="logo"><img src="data:image/png;base64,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" alt="COIN SPIN"></h1>
     <div class="rpm" id="rpm">0 RPM</div>
   </header>
   <div class="stage" id="stage">
@@ -202,7 +279,6 @@
         <div class="fbtns"><button class="fb" id="fbFront">앞면</button><button class="fb" id="fbBack">뒷면</button><button class="fb" id="fbHome">원점</button><button class="fb" id="dClose" aria-label="뒤로">←</button></div>
         <div class="serial" id="dSerial"></div>
         <div class="quote" id="dQuote"></div>
-        <div class="of" id="dWord"></div>
         <div class="of">83억 개의 코인 중 단 1개</div>
         <div class="why" id="dWhy"></div>
         <div class="when" id="dWhen"></div>
@@ -233,7 +309,7 @@
   const scene = document.createElement('canvas'), sctx = scene.getContext('2d');
   let Wd = 0, Hd = 0, DPR = 1, P = 5, SW = 0, SH = 0, OX = 0, OY = 0, coinCssY = 0, coinDotY = 0;
 
-  const DETAIL = 3;                          // 도트 세밀도 (1 = 기존, 1.5·2 = 더 잘게)
+  const DETAIL = 3.5;                        // 도트 세밀도 (1 = 기존, 1.5·2 = 더 잘게)
   const R = Math.round(22 * DETAIL), T = Math.round(8 * DETAIL);   // 동전 반지름·두께 (도트 단위)
   const CWc = 2 * R + T + 6, CHc = CWc;       // 동전 버퍼 크기 (어느 방향으로 돌아도 들어가게 정사각형)
   const coinCv = document.createElement('canvas'); coinCv.width = CWc; coinCv.height = CHc;
@@ -247,10 +323,12 @@
     // 동전 크기·위치를 보관함 상세 화면의 동전과 똑같이 맞춤
     const app = document.querySelector('.app').getBoundingClientRect();
     const dcv = document.getElementById('dCv'), fin = document.getElementById('dCard');
-    const dW = Math.min(window.innerWidth * 0.9, 375, window.innerHeight * 0.57);   // 상세 화면 동전 크기 (CSS px)
+    const dW = Math.min(window.innerWidth * 0.74, 310, window.innerHeight * 0.44);   // 동전 크기 (CSS px) — 메인·상세 같은 크기
     P = Math.max(3, Math.round(dW * DPR / CWc));
     const infoH = fin ? fin.offsetHeight : 190;
     coinCssY = (app.height - infoH) / 2 + app.top - r.top;             // 캔버스 기준 동전 중심 (CSS px)
+    { const hd = document.querySelector('header'), hb = hd ? hd.getBoundingClientRect().bottom - r.top : 0;
+      coinCssY = Math.max(coinCssY, hb + (R + T) * P / DPR + 10); }   // 메인 로고와 겹치지 않게: 동전 윗부분이 로고 아래에서 시작
     if (typeof sizeFidget === 'function') sizeFidget();                   // 상세 화면도 같은 배율로
     // 동전 중심이 정확히 coinCssY에 오도록 도트 화면을 위아래로 맞춤
     coinDotY = Math.round(coinCssY * DPR / P);
@@ -298,7 +376,7 @@
   // tilt: 쓰러짐(세로 납작함 1→0.5)
   function renderCoin(tilt, q = Q, mystery = false, pal = PAL, outline = OUTLINE, mask = null, side = null, gem = false, front = null, shape = null, edge = null, sp = null) {
     const d = coinImg.data;
-    const ZP = sp && !mystery ? sp.zp : null, EMB = null, PAT = ZP ? sp.emblem : -1, BAND = ZP ? sp.band : 0; d.fill(0);
+    const PD = sp && sp.pend && !mystery ? sp.pend : null, ZP = sp && !mystery ? sp.zp : null, EMB = null, PAT = ZP ? sp.emblem : -1, BAND = ZP ? sp.band : 0; d.fill(0);
     // 동전 모양: rho(θ) = 가장자리까지 거리(최대 1 기준), hole = 가운데 구멍 반지름 비율
     const shp = shape && !mystery ? shape : null, HOLE = shp && shp.hole ? shp.hole * R : 0;
     // 모양을 각도별 표로 미리 계산 (매 픽셀 삼각함수 계산을 피함)
@@ -369,11 +447,11 @@
           }
         }
         if (!kind) continue;
-        let tone, useSide = false, zone = 0;
+        let tone, useSide = false, zone = 0, artK = 0, artE = 0, artG = 0;
         if (kind === 1) {
           // 1) 앞면/뒷면 — 기존 문양 그대로 (뒷면은 좌우 거울)
           const u = hx * cap, v = hy;
-          const backText = mask && cap < 0 && !ZP, dishWord = mask && cap < 0 && ZP ? mask : null;   // 새 코인: 뒷면도 앞면과 같은 문양 + 접시에 단어                                         // 뒷면 = 세계의 긍정 단어
+          const backText = mask && cap < 0 && (!ZP || PD), dishWord = mask && cap < 0 && ZP && !PD ? mask : null;   // 새 코인: 뒷면도 앞면과 같은 문양 + 접시에 단어                                         // 뒷면 = 세계의 긍정 단어
           const fm = backText ? mask : (front && cap > 0 && !mystery ? front : null);  // 앞면 = 나라 그림
           const nx = M[0][2] * cap, ny = M[1][2] * cap, nz = M[2][2] * cap;
           const faceLit = nx * L[0] + ny * L[1] + nz * L[2];
@@ -400,7 +478,7 @@
           }
           else if (r > 0.91) tone += dir > 0.35 ? 2 : dir > -0.2 ? 1 : -1;               // 바깥 테 (볼록)
           else if (r > 0.86) tone += dir > 0.3 ? -2 : dir < -0.3 ? 0 : -1;          // 테 안쪽 홈
-          else if (r > 0.66 && !(fm && (cap > 0 || HOLE))) {
+          else if (r > 0.66 && !(fm && (PD || cap > 0 || HOLE))) {
             // 새김 띠: 촘촘한 미세 각인(작은 글씨처럼 보이는 도트) 두 줄
             const row = r > 0.765 ? 1 : 0, n = Math.round((row ? 60 : 48) * DETAIL), col = Math.floor(aN * n);
             const word = Math.floor(col / 5), inGap = col % 5 === 4;               // 글자 4개 + 띄어쓰기
@@ -417,7 +495,7 @@
             if (Math.abs(r - 0.765) < 0.018) tone -= 1;                              // 두 줄 사이 가는 선
             }
           }
-          else if (r > 0.61 && !(fm && (cap > 0 || HOLE))) {
+          else if (r > 0.61 && !(fm && (PD || cap > 0 || HOLE))) {
             // 구슬 테두리 (작은 돌기 28개)
             const bead = Math.abs(((aN * Math.round(28 * DETAIL)) % 1) - 0.5) < 0.28;
             tone += bead ? (dir > -0.1 ? 2 : 0) : -2;
@@ -427,7 +505,15 @@
             const MK = backText && sp && sp.mk ? sp.mk : 1, mx = Math.floor(u / MK + fm.w / 2), my = Math.floor(v / MK + fm.h / 2);
             const on = (x, y) => x >= 0 && y >= 0 && x < fm.w && y < fm.h && fm.bits[y * fm.w + x];
             tone -= 1;                                                                 // 매끈한 바탕 (잡무늬 없이)
-            if (on(mx, my)) glyph = true;
+            if (PD) {
+              // 펜던트 코인: 테두리를 따라 도는 금속 무늬 띠 + 바탕에 아주 옅은 마법진
+              let on2 = Math.abs(r - 0.685) < 0.014 || Math.abs(r - 0.845) < 0.014;
+              if (!on2 && r > 0.70 && r < 0.83) { const NC = 18; on2 = softPat(PD.band, (aN * NC) % 1, (r - 0.70) / 0.13, Math.floor(aN * NC)); }
+              if (on2) { glyph = true; artK = 2; artE = dir < -0.3 ? -1 : 0; }
+              const BG = PD.bg; { const bx = Math.floor(u + BG.w / 2), by = Math.floor(v + BG.h / 2); if (bx >= 0 && by >= 0 && bx < BG.w && by < BG.h && BG.bits[by * BG.w + bx]) tone -= 1; }
+            }
+            if (on(mx, my)) { glyph = true; if (fm.cls) { const W2 = fm.w, kk = fm.cls[my * W2 + mx]; artK = kk; artG = fm.gy ? fm.gy[my * W2 + mx] : 0;
+                const ul = fm.cls[(my - 1) * W2 + mx - 1], dr = fm.cls[(my + 1) * W2 + mx + 1]; artE = ul !== kk ? 1 : dr !== kk ? -1 : 0; } }
             else if (on(mx - 1, my - 1) || on(mx - 1, my) || on(mx, my - 1)) gEdge = 1;   // 글자 오른쪽 아래: 진한 그림자
             else if (on(mx + 1, my) || on(mx, my + 1) || on(mx + 1, my + 1) || on(mx - 1, my + 1) || on(mx + 1, my - 1)) gEdge = 2;  // 글자 테두리
           }
@@ -475,14 +561,22 @@
           // 사선 반사광 — 면이 기울수록 이동
           const shineAt = (-nx + ny) * R * 0.9;
           const diag = (u - v) * 0.7 - shineAt;
-          if (mystery) { if (r < 0.83 && Math.abs(diag + 9 * DETAIL) < 1.3 * DETAIL && !glyph) tone += 1; }   // 금화: 가는 반사광 한 줄 (물음표 비켜서)
-          else if (((r < 0.37 && !fm) || r > 0.91) && Math.abs(diag) < 2.2 * DETAIL) tone += 1;            // 반사광은 볼록한 곳(메달·바깥 테)에만
+          if (mystery) { if (r < 0.83 && !glyph && (Math.abs(diag + 9 * DETAIL) < 0.8 * DETAIL || Math.abs(diag + 6.6 * DETAIL) < 0.35 * DETAIL)) tone += 1; }   // 금화: 굵은 줄 + 가는 줄
+          else if ((r < 0.37 && !fm) || r > 0.86) {                                    // 반사광을 여러 줄로 쪼갬: 가운데 아주 밝은 심 + 굵은 줄 + 양옆 가는 줄
+            const ad = Math.abs(diag);
+            if (ad < 0.45 * DETAIL) tone += 2;
+            else if (ad < 1.4 * DETAIL || Math.abs(diag - 3.3 * DETAIL) < 0.5 * DETAIL || Math.abs(diag + 2.9 * DETAIL) < 0.35 * DETAIL || Math.abs(diag - 5.4 * DETAIL) < 0.25 * DETAIL) tone += 1;
+          }
           if (r < 0.37 && !mystery && !fm && Math.abs(diag - 4 * DETAIL) < 0.8 * DETAIL) tone += 1;
           if (gem && !mystery && !glyph && !gEdge && r < 0.86) {                                // 보석: 결정면처럼 각진 반사
             const fa = Math.floor(((Math.atan2(v, u) / (Math.PI * 2) + 1) * 16 + (-nx + ny) * 4)) % 16;
             if (fa === 1 || fa === 9) tone += 1; else if (fa === 5 || fa === 13) tone -= 1;   // 은은한 결정면
           }
-          if (glyph && fm && !mystery) tone = Math.abs(nz) < 0.5 ? 6 : 7;
+          if (glyph && fm && !mystery) {
+            tone = artK ? ((artK >= 4 && artK <= 6 ? 4 : artK === 2 && r > 0.66 ? 4 : artK === 2 && cap < 0 ? 2 : 5) + artE * 2 + (artK === 7 ? 1 : 0)) : Math.abs(nz) < 0.5 ? 6 : 7;
+            if (artK === 2 && r > 0.66 && (Math.abs(diag) < 0.6 * DETAIL || Math.abs(diag - 3.3 * DETAIL) < 0.35 * DETAIL)) tone += 1;   // 테두리 무늬에도 가는 반사광
+            if (artK >= 4 && artK <= 6 && Math.abs(diag) < 0.9 * DETAIL) tone += 1;                                                       // 보석에 스치는 반사
+          }
           else if (gEdge === 1) tone = 0;                                              // 그림자: 가장 진한 색
           else if (gEdge === 2) tone = 1;                                              // 테두리: 진한 색
           else if (glyph) tone = mystery ? (Math.abs(nz) < 0.5 ? 2 : 1) : (Math.abs(nz) < 0.5 ? 5 : 7);  // 물음표는 늘 또렷하게
@@ -517,7 +611,7 @@
           }
           if (nz < 0.25) tone -= 1;
         }
-        tone = clamp(Math.round(4 + (tone - 4) * (tone < 4 ? SHADOW_CONTRAST : CONTRAST)), 0, 7); const k = (py * CWc + px) * 4, col = ZP ? ZP[kind === 2 ? 0 : zone][tone] : (useSide ? side : pal)[tone];
+        tone = clamp(Math.round(4 + (tone - 4) * (tone < 4 ? SHADOW_CONTRAST : CONTRAST)), 0, 7); const k = (py * CWc + px) * 4, AP = PD && artK ? PD.pals[artK] : null, tt = Math.max(0, Math.min(7, tone)), col = AP ? (AP.grad ? AP.at(artG, tt) : AP[tt]) : ZP ? ZP[kind === 2 ? 0 : zone][tone] : (useSide ? side : pal)[tone];
         d[k] = col[0]; d[k+1] = col[1]; d[k+2] = col[2]; d[k+3] = 255; filled[py * CWc + px] = 1;
       }
     }
@@ -528,8 +622,19 @@
         const k = i * 4; d[k] = outline[0]; d[k+1] = outline[1]; d[k+2] = outline[2]; d[k+3] = 255;
       }
     }
+    // 가장 어두운 픽셀이 검정·진한 갈색이 되지 않게: 어두울수록 따뜻한 베리·로즈 톤으로 들어 올림
+    for (let k = 0; k < d.length; k += 4) {
+      if (!d[k + 3]) continue;
+      const lum = 0.3 * d[k] + 0.59 * d[k + 1] + 0.11 * d[k + 2];
+      if (lum < DARK_LIFT) { const t = (DARK_LIFT - lum) / DARK_LIFT * 0.78;
+        d[k] += (LIFT_TINT[0] - d[k]) * t; d[k + 1] += (LIFT_TINT[1] - d[k + 1]) * t; d[k + 2] += (LIFT_TINT[2] - d[k + 2]) * t; }
+      // 채도 올리기: 칙칙하지 않게 (회색 쪽에서 더 멀어지게)
+      { const g = (d[k] + d[k + 1] + d[k + 2]) / 3;
+        d[k] = g + (d[k] - g) * COIN_SAT; d[k + 1] = g + (d[k + 1] - g) * COIN_SAT; d[k + 2] = g + (d[k + 2] - g) * COIN_SAT; }
+    }
     cctx.putImageData(coinImg, 0, 0);
   }
+  const DARK_LIFT = 125, LIFT_TINT = [190, 78, 140], COIN_SAT = 1.3;   // 기준 밝기 · 들어 올릴 색 (더스티 로즈)
 
   // ---------- 긍정 단어 코인 (미리보기: 목록 일부) ----------
   // ---- 나라별 데이터: 앞면(나라 이름·그림), 뒷면(그 나라 긍정 단어), 설명란(그 나라 속담·명언) ----
@@ -612,10 +717,11 @@
   const randomFront = n => { const k = frontKinds(phraseOf(n).country); return k[Math.floor(Math.random() * k.length)]; };
   function lookOf(n) {
     if (lookCache.has(n)) return lookCache.get(n);
-    const ph = phraseOf(n), sp = specOf(n), shape = shapeObj(sp.shape, sp.hole), holed = !!sp.hole, edge = EDGE_KINDS[sp.edge];
-    const L = { pal: sp.zp[3], side: null, outline: sp.zp[0][0].map(x => Math.round(x * 0.45)), gem: false, sp, shape, edge,
-                shapeName: SHAPE_LIST[sp.shape][0], get mask() { return this._m ??= dishWordMask(ph.coin, sp.shape, shape, holed); }, front: null, phrase: ph.word, quote: ph.quote, country: ph.country };
-    sp.mk = 1;
+    const ph = phraseOf(n), ps = pendSpec(n), shape = P_SHAPES[ps.shape][1], metal = P_METALS[ps.metal][1], face = P_FACES[ps.face][1], gem = ps.gems.map(i => P_GEMS[i][1]);
+    const sp = { zp: [metal, face, face, face, face], mk: 1, emblem: -1, band: 0, pend: { band: ps.band, bg: pBg(ps.bg), pals: [null, face, metal, gem[3], gem[0], gem[1], gem[2], P_WHITE] } };
+    const L = { pal: face, side: null, outline: metal[0].map(x => Math.round(x * 0.45)), gem: false, sp, shape, edge: 'reeded', ps,
+                shapeName: P_SHAPES[ps.shape][0], get front() { return this._f ??= pArt(ps.design, ps.shape); }, get mask() { return this._m ??= pBack(n, shape); },
+                phrase: ph.word, quote: ph.quote, country: ph.country };
     lookCache.set(n, L); return L;
   }
   // 뒷면 접시(오목한 고리) 안에 단어를 둥글게 — 앞면과 같은 문양을 지키면서 글씨가 다 들어가게
@@ -1300,6 +1406,224 @@
     const sp = { shape, hole, band, edge, emblem, cols, zp: cols.map(k => COLOR_PALS[k]) };
     specCache.set(n, sp); return sp;
   }
+
+  // ================= 마법소녀 펜던트 코인 =================
+  // 그림 6(→30 예정) × 보석 18색을 4곳에 × 바탕 12 × 금속 3 × 테두리 무늬 12 × 모양 8 × 바탕 마법진 4 ≈ 87억
+  const pRamp = (h, s2, l) => colorRamp(['', h, s2, l]);
+  const gradRamp = (...stops) => { const rs = stops.map(([h, s2, l]) => pRamp(h, s2, l)); return { grad: true, at: (t, tone) => { const f = Math.min(0.999, Math.max(0, t)) * (rs.length - 1), i = Math.floor(f), u = f - i; return rs[i][tone].map((v, k) => Math.round(v * (1 - u) + rs[i + 1][tone][k] * u)); } }; };
+  const P_METALS = [['골드', pRamp(37, .78, .58)], ['로즈골드', pRamp(10, .5, .68)], ['브론즈', pRamp(26, .55, .44)]];
+  // 바탕(얼굴)은 따뜻한 색만 — 쿨톤은 보석 포인트로만
+  const P_FACES = [['연핑크', 340, .6, .86], ['핑크', 335, .7, .79], ['피치', 18, .85, .8], ['레몬', 52, .85, .8], ['살구', 28, .95, .74], ['로즈', 352, .55, .74],
+    ['모브', 315, .42, .8], ['라일락', 292, .5, .83], ['크림', 40, .6, .9], ['화이트', 330, .25, .93], ['마시멜로', 20, .55, .9], ['코랄', 8, .7, .82]].map(([n, h, s2, l]) => [n, pRamp(h, s2, l)]);
+  const P_GEMS = [['루비', 352, .85, .52], ['코랄', 8, .85, .66], ['토파즈', 28, .95, .56], ['시트린', 46, .95, .58], ['페리도트', 82, .7, .55], ['에메랄드', 145, .75, .42],
+    ['민트', 160, .6, .72], ['아쿠아마린', 182, .7, .62], ['터쿼이즈', 192, .85, .48], ['블루토파즈', 205, .85, .66], ['사파이어', 225, .85, .5], ['탄자나이트', 250, .6, .55],
+    ['자수정', 280, .65, .55], ['라일락', 290, .6, .78], ['핑크사파이어', 325, .85, .6], ['로즈쿼츠', 340, .6, .8],
+    ['진주', gradRamp([210, 0.14, 0.82], [300, 0.3, 0.82], [338, 0.65, 0.8])], ['오닉스', gradRamp([268, 0.65, 0.45], [305, 0.55, 0.36], [345, 0.7, 0.28])]]
+    .map(g => [g[0], g.length === 2 ? g[1] : pRamp(g[1], g[2], g[3])]);
+  const P_WHITE = pRamp(330, .25, .93);
+  // 동전 모양 8: 원형 · 꽃 · 하트 · 둥근 별 · 물결 · 다이아 · 둥근 8각 · 둥근 6각
+  const HEART_LUT = [0.8489, 0.8515, 0.8569, 0.8595, 0.8622, 0.8675, 0.8702, 0.8756, 0.8782, 0.8809, 0.8862, 0.8889, 0.8916, 0.8942, 0.8969, 0.9022, 0.9049, 0.9076, 0.9103, 0.9129, 0.9156, 0.9183, 0.9209, 0.9236, 0.9263, 0.9289, 0.9316, 0.9343, 0.937, 0.9396, 0.9423, 0.945, 0.9476, 0.9476, 0.9503, 0.953, 0.9556, 0.9556, 0.9583, 0.961, 0.961, 0.9636, 0.9663, 0.9663, 0.969, 0.969, 0.9717, 0.9717, 0.9743, 0.9743, 0.977, 0.977, 0.977, 0.9797, 0.9797, 0.9797, 0.9823, 0.9823, 0.9823, 0.9823, 0.9823, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.9823, 0.9823, 0.9823, 0.9823, 0.9823, 0.9797, 0.9797, 0.9797, 0.977, 0.977, 0.977, 0.9743, 0.9743, 0.9717, 0.9717, 0.969, 0.969, 0.9663, 0.9663, 0.9636, 0.961, 0.961, 0.9583, 0.9556, 0.9556, 0.953, 0.9503, 0.9476, 0.945, 0.945, 0.9423, 0.9396, 0.937, 0.9343, 0.9316, 0.9289, 0.9263, 0.9236, 0.9209, 0.9183, 0.9156, 0.9129, 0.9103, 0.9076, 0.9049, 0.8996, 0.8969, 0.8942, 0.8916, 0.8889, 0.8836, 0.8809, 0.8782, 0.8729, 0.8702, 0.8675, 0.8622, 0.8595, 0.8542, 0.8515, 0.8462, 0.8435, 0.8382, 0.8355, 0.8302, 0.8275, 0.8222, 0.8195, 0.8142, 0.8115, 0.8062, 0.8008, 0.7981, 0.7928, 0.7875, 0.7821, 0.7795, 0.7741, 0.7688, 0.7634, 0.7608, 0.7554, 0.7501, 0.7448, 0.7394, 0.7367, 0.7314, 0.7261, 0.7207, 0.7154, 0.7101, 0.7047, 0.6994, 0.694, 0.6887, 0.6834, 0.678, 0.6754, 0.67, 0.6647, 0.6593, 0.654, 0.646, 0.6407, 0.6353, 0.63, 0.6246, 0.63, 0.6353, 0.6407, 0.646, 0.654, 0.6593, 0.6647, 0.67, 0.6754, 0.678, 0.6834, 0.6887, 0.694, 0.6994, 0.7047, 0.7101, 0.7154, 0.7207, 0.7261, 0.7314, 0.7367, 0.7394, 0.7448, 0.7501, 0.7554, 0.7608, 0.7634, 0.7688, 0.7741, 0.7795, 0.7821, 0.7875, 0.7928, 0.7981, 0.8008, 0.8062, 0.8115, 0.8142, 0.8195, 0.8222, 0.8275, 0.8302, 0.8355, 0.8382, 0.8435, 0.8462, 0.8515, 0.8542, 0.8595, 0.8622, 0.8675, 0.8702, 0.8729, 0.8782, 0.8809, 0.8836, 0.8889, 0.8916, 0.8942, 0.8969, 0.8996, 0.9049, 0.9076, 0.9103, 0.9129, 0.9156, 0.9183, 0.9209, 0.9236, 0.9263, 0.9289, 0.9316, 0.9343, 0.937, 0.9396, 0.9423, 0.945, 0.945, 0.9476, 0.9503, 0.953, 0.9556, 0.9556, 0.9583, 0.961, 0.961, 0.9636, 0.9663, 0.9663, 0.969, 0.969, 0.9717, 0.9717, 0.9743, 0.9743, 0.977, 0.977, 0.977, 0.9797, 0.9797, 0.9797, 0.9823, 0.9823, 0.9823, 0.9823, 0.9823, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.985, 0.9823, 0.9823, 0.9823, 0.9823, 0.9823, 0.9797, 0.9797, 0.9797, 0.977, 0.977, 0.977, 0.9743, 0.9743, 0.9717, 0.9717, 0.969, 0.969, 0.9663, 0.9663, 0.9636, 0.961, 0.961, 0.9583, 0.9556, 0.9556, 0.953, 0.9503, 0.9476, 0.9476, 0.945, 0.9423, 0.9396, 0.937, 0.9343, 0.9316, 0.9289, 0.9263, 0.9236, 0.9209, 0.9183, 0.9156, 0.9129, 0.9103, 0.9076, 0.9049, 0.9022, 0.8969, 0.8942, 0.8916, 0.8889, 0.8862, 0.8809, 0.8782, 0.8756, 0.8702, 0.8675, 0.8622, 0.8595, 0.8569, 0.8515, 0.8489, 0.8435, 0.8409, 0.8355, 0.8328, 0.8275, 0.8248, 0.8195, 0.8142, 0.8115, 0.8062, 0.8035, 0.7981, 0.7928, 0.7901, 0.7848, 0.7795, 0.7741, 0.7714, 0.7661, 0.7608, 0.7554, 0.7501, 0.7474, 0.7421, 0.7367, 0.7314, 0.7261, 0.7207, 0.7154, 0.7127, 0.7074, 0.702, 0.6967, 0.6967, 0.694, 0.694, 0.6914, 0.6914, 0.6887, 0.686, 0.6834, 0.6834, 0.6807, 0.678, 0.6754, 0.6727, 0.67, 0.6673, 0.6647, 0.662, 0.662, 0.6593, 0.6567, 0.654, 0.654, 0.6513, 0.6487, 0.6487, 0.646, 0.646, 0.6433, 0.6433, 0.6407, 0.6407, 0.638, 0.638, 0.6353, 0.6353, 0.6326, 0.6326, 0.6326, 0.63, 0.63, 0.63, 0.6273, 0.6273, 0.6273, 0.6273, 0.6273, 0.6246, 0.6246, 0.6246, 0.6246, 0.6246, 0.6246, 0.6246, 0.6246, 0.622, 0.622, 0.622, 0.622, 0.622, 0.6246, 0.6246, 0.6246, 0.6246, 0.6246, 0.6246, 0.6246, 0.6246, 0.6273, 0.6273, 0.6273, 0.6273, 0.6273, 0.63, 0.63, 0.63, 0.6326, 0.6326, 0.6326, 0.6353, 0.6353, 0.638, 0.638, 0.6407, 0.6407, 0.6433, 0.6433, 0.646, 0.646, 0.6487, 0.6487, 0.6513, 0.654, 0.654, 0.6567, 0.6593, 0.662, 0.662, 0.6647, 0.6673, 0.67, 0.6727, 0.6754, 0.678, 0.6807, 0.6834, 0.686, 0.6887, 0.6914, 0.694, 0.6967, 0.6994, 0.702, 0.7047, 0.7101, 0.7127, 0.7154, 0.7207, 0.7234, 0.7261, 0.7314, 0.7341, 0.7394, 0.7421, 0.7474, 0.7528, 0.7554, 0.7608, 0.7661, 0.7714, 0.7741, 0.7795, 0.7848, 0.7875, 0.7901, 0.7928, 0.7955, 0.7981, 0.8008, 0.8035, 0.8062, 0.8062, 0.8088, 0.8088, 0.8088, 0.8115, 0.8115, 0.8115, 0.8115, 0.8115, 0.8088, 0.8088, 0.8088, 0.8062, 0.8062, 0.8035, 0.8008, 0.7981, 0.7955, 0.7928, 0.7901, 0.7875, 0.7848, 0.7795, 0.7741, 0.7714, 0.7661, 0.7608, 0.7554, 0.7528, 0.7474, 0.7421, 0.7394, 0.7341, 0.7314, 0.7261, 0.7234, 0.7207, 0.7154, 0.7127, 0.7101, 0.7047, 0.702, 0.6994, 0.6967, 0.694, 0.6914, 0.6887, 0.686, 0.6834, 0.6807, 0.678, 0.6754, 0.6727, 0.67, 0.6673, 0.6647, 0.662, 0.662, 0.6593, 0.6567, 0.654, 0.654, 0.6513, 0.6487, 0.6487, 0.646, 0.646, 0.6433, 0.6433, 0.6407, 0.6407, 0.638, 0.638, 0.6353, 0.6353, 0.6326, 0.6326, 0.6326, 0.63, 0.63, 0.63, 0.6273, 0.6273, 0.6273, 0.6273, 0.6273, 0.6246, 0.6246, 0.6246, 0.6246, 0.6246, 0.6246, 0.6246, 0.6246, 0.622, 0.622, 0.622, 0.622, 0.622, 0.6246, 0.6246, 0.6246, 0.6246, 0.6246, 0.6246, 0.6246, 0.6246, 0.6273, 0.6273, 0.6273, 0.6273, 0.6273, 0.63, 0.63, 0.63, 0.6326, 0.6326, 0.6326, 0.6353, 0.6353, 0.638, 0.638, 0.6407, 0.6407, 0.6433, 0.6433, 0.646, 0.646, 0.6487, 0.6487, 0.6513, 0.654, 0.654, 0.6567, 0.6593, 0.662, 0.662, 0.6647, 0.6673, 0.67, 0.6727, 0.6754, 0.678, 0.6807, 0.6834, 0.6834, 0.686, 0.6887, 0.6914, 0.6914, 0.694, 0.694, 0.6967, 0.6967, 0.702, 0.7074, 0.7127, 0.7154, 0.7207, 0.7261, 0.7314, 0.7367, 0.7421, 0.7474, 0.7501, 0.7554, 0.7608, 0.7661, 0.7714, 0.7741, 0.7795, 0.7848, 0.7901, 0.7928, 0.7981, 0.8035, 0.8062, 0.8115, 0.8142, 0.8195, 0.8248, 0.8275, 0.8328, 0.8355, 0.8409, 0.8435];
+  const P_SHAPES = [['원형', null], ['꽃', { rho: SHAPE_LIST[12][1], hole: 0 }], ['하트', { rho: th => HEART_LUT[Math.floor(((th + Math.PI) / (2 * Math.PI)) * 720) % 720], hole: 0 }],
+    ['둥근 별', { rho: SHAPE_LIST[13][1], hole: 0 }], ['물결', { rho: SHAPE_LIST[11][1], hole: 0 }], ['다이아', { rho: SHAPE_LIST[1][1], hole: 0 }],
+    ['둥근 8각', { rho: SHAPE_LIST[6][1], hole: 0 }], ['둥근 6각', { rho: SHAPE_LIST[4][1], hole: 0 }]];
+  // 테두리 무늬 12종 (모두 둥근 도형, 날카로운 모서리 없음)
+  const BAND_NAMES2 = ['둥근 물결', '진주알', '스캘럽', '작은 하트', '다섯 점 꽃', '이어진 고리', '리본 매듭', '반짝 별', '물방울', '반쪽 꽃', '두 줄 점', '타원 사슬'];
+  function softPat(k, x, y, c) {
+    const dx = x - 0.5, dy = y - 0.5;
+    switch (k) {
+      case 0: return Math.abs(y - 0.5 - 0.28 * Math.sin(x * 2 * Math.PI)) < 0.13;
+      case 1: return Math.hypot(dx * 1.1, dy) < 0.3 || Math.hypot((x < 0.5 ? x : x - 1) * 1.1, dy) < 0.13;
+      case 2: { const rr = Math.hypot(dx, y + 0.1); return Math.abs(rr - 0.55) < 0.12 && y < 0.75; }
+      case 3: { const hx = Math.abs(dx) * 2.4, hy = (0.62 - y) * 2.4; return Math.pow(hx * hx + hy * hy - 1, 3) - hx * hx * Math.pow(hy, 3) < 0 && hx * hx + hy * hy < 2.2; }
+      case 4: { for (let i = 0; i < 5; i++) { const a = i / 5 * 2 * Math.PI - Math.PI / 2; if (Math.hypot(dx - Math.cos(a) * 0.22, dy - Math.sin(a) * 0.22) < 0.13) return true; } return Math.hypot(dx, dy) < 0.1; }
+      case 5: { const l = Math.hypot((x < 0.5 ? x - 0.25 : x - 0.75) * 1.4, dy); return Math.abs(l - 0.27) < 0.09; }
+      case 6: return Math.hypot((Math.abs(dx) - 0.2) * 1.3, dy) < 0.2 || Math.hypot(dx, dy) < 0.1;
+      case 7: { const ax = Math.abs(dx), ay = Math.abs(dy); return Math.sqrt(ax) + Math.sqrt(ay) < 0.62; }
+      case 8: { const yy = dy + 0.08; return Math.hypot(dx, yy) < 0.22 || (yy < 0 && Math.abs(dx) < 0.22 * (1 + yy / 0.4) && yy > -0.4); }
+      case 9: { const rr = Math.hypot(dx, y); if (y > 0.62 || rr > 0.58) return false; const a = Math.atan2(y, dx); return Math.abs(((a / Math.PI * 5) % 1) - 0.5) < 0.38 || rr < 0.18; }
+      case 10: return Math.hypot(dx, y - 0.25) < 0.14 || Math.hypot((x < 0.5 ? x : x - 1), y - 0.75) < 0.14;
+      case 11: { const l = Math.hypot(dx * 0.75, dy * 1.4); return Math.abs(l - 0.3) < 0.08; }
+    }
+    return false;
+  }
+  // 그림 도구
+  const PG = {
+    star: (x, cx, cy, r, ir = 0.46) => { x.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * ir : r; x.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); } x.closePath(); x.fill(); },
+    heart: (x, cx, cy, s) => { x.beginPath(); x.moveTo(cx, cy + s * 0.9); x.bezierCurveTo(cx - s * 1.15, cy + s * 0.05, cx - s * 0.95, cy - s * 0.95, cx, cy - s * 0.35); x.bezierCurveTo(cx + s * 0.95, cy - s * 0.95, cx + s * 1.15, cy + s * 0.05, cx, cy + s * 0.9); x.closePath(); x.fill(); },
+    dot: (x, cx, cy, r) => { x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); },
+    gemRound: (x, c, cx, cy, r, k) => { x.fillStyle = c(2); PG.dot(x, cx, cy, r + 0.9); x.fillStyle = c(k); PG.dot(x, cx, cy, r); },
+    gemDia: (x, c, cx, cy, r, k) => { x.fillStyle = c(2); x.beginPath(); x.moveTo(cx, cy - r - 1); x.lineTo(cx + r + 1, cy); x.lineTo(cx, cy + r + 1); x.lineTo(cx - r - 1, cy); x.fill(); x.fillStyle = c(k); x.beginPath(); x.moveTo(cx, cy - r); x.lineTo(cx + r, cy); x.lineTo(cx, cy + r); x.lineTo(cx - r, cy); x.fill(); },
+    gemHeart: (x, c, cx, cy, s, k) => { x.fillStyle = c(2); PG.heart(x, cx, cy, s * 1.22); x.fillStyle = c(k); PG.heart(x, cx, cy, s); },
+    sparkle: (x, cx, cy, r) => { x.beginPath(); x.moveTo(cx, cy - r); x.quadraticCurveTo(cx, cy, cx + r, cy); x.quadraticCurveTo(cx, cy, cx, cy + r); x.quadraticCurveTo(cx, cy, cx - r, cy); x.quadraticCurveTo(cx, cy, cx, cy - r); x.fill(); },
+    // 리본: 두 고리 + 접힌 주름 + V자로 잘린 꼬리 + 가운데 보석 매듭
+    bow: (x, c, cx, cy, s, kRib, kGem) => {
+      for (const sg of [1, -1]) {                                   // 꼬리
+        x.fillStyle = c(kRib); x.beginPath(); x.moveTo(cx + sg * 0.8 * s, cy + 0.6 * s); x.quadraticCurveTo(cx + sg * 2.2 * s, cy + 2.4 * s, cx + sg * 2.6 * s, cy + 4.2 * s);
+        x.lineTo(cx + sg * 1.9 * s, cy + 3.7 * s); x.lineTo(cx + sg * 1.5 * s, cy + 4.5 * s); x.quadraticCurveTo(cx + sg * 1.2 * s, cy + 2.4 * s, cx, cy + 0.9 * s); x.closePath(); x.fill();
+        x.fillStyle = c(kRib); x.beginPath(); x.moveTo(cx, cy); x.bezierCurveTo(cx + sg * 1.5 * s, cy - 2.6 * s, cx + sg * 4.4 * s, cy - 2.3 * s, cx + sg * 4 * s, cy - 0.2 * s);   // 고리
+        x.bezierCurveTo(cx + sg * 3.8 * s, cy + 1.6 * s, cx + sg * 1.6 * s, cy + 1.5 * s, cx, cy); x.fill();
+        x.fillStyle = c(1); x.beginPath(); x.moveTo(cx + sg * 0.9 * s, cy - 0.2 * s); x.bezierCurveTo(cx + sg * 1.9 * s, cy - 1.4 * s, cx + sg * 3.2 * s, cy - 1.2 * s, cx + sg * 3 * s, cy - 0.2 * s);   // 고리 안 구멍
+        x.bezierCurveTo(cx + sg * 2.6 * s, cy + 0.5 * s, cx + sg * 1.7 * s, cy + 0.4 * s, cx + sg * 0.9 * s, cy - 0.2 * s); x.fill();
+      }
+      PG.gemRound(x, c, cx, cy, 0.85 * s, kGem); x.fillStyle = c(7); PG.dot(x, cx - 0.3 * s, cy - 0.3 * s, 0.25 * s);
+    },
+    ringGems: (x, c, r, n, ks, gs = 1.3) => { for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + i / n * Math.PI * 2; PG.gemRound(x, c, Math.cos(a) * r, Math.sin(a) * r, gs, ks[i % ks.length]); } },
+    pearls: (x, c, cx, cy, rx, ry, a0, a1, n, r) => { x.fillStyle = c(7); for (let i = 0; i < n; i++) { const a = a0 + (a1 - a0) * i / (n - 1); PG.dot(x, cx + Math.cos(a) * rx, cy + Math.sin(a) * ry, r); } },
+    shine: (x, c, cx, cy, r) => { x.fillStyle = c(7); PG.sparkle(x, cx, cy, r); },
+  };
+  PG.bubble = (x, c, cx, cy, r, k) => { x.fillStyle = c(2); PG.dot(x, cx, cy, r + 0.9); x.fillStyle = c(k); PG.dot(x, cx, cy, r); x.fillStyle = c(7); x.beginPath(); x.ellipse(cx - r * 0.38, cy - r * 0.4, r * 0.32, r * 0.2, -0.7, 0, 7); x.fill(); PG.dot(x, cx + r * 0.42, cy + r * 0.38, r * 0.1); };
+  
+  const MG = {
+    ring: (x, c, k, r, w) => { x.strokeStyle = c(k); x.lineWidth = w; x.beginPath(); x.arc(0, 0, r, 0, 7); x.stroke(); },
+    gram: (x, c, k, n, step, r, w, rot = -Math.PI / 2) => { x.strokeStyle = c(k); x.lineWidth = w; x.lineJoin = 'round'; x.beginPath(); for (let i = 0; i <= n; i++) { const a = rot + (i * step % n) / n * Math.PI * 2; x.lineTo(Math.cos(a) * r, Math.sin(a) * r); } x.stroke(); },
+    poly: (x, c, k, n, r, w, rot = -Math.PI / 2) => MG.gram(x, c, k, n, 1, r, w, rot),
+    // 3×3 격자 위 짧은 획 2~3개로 만든 지어낸 문자 (실제 문자 아님)
+    rune: (x, c, k, cx, cy, s2, seed, ang) => { x.save(); x.translate(cx, cy); x.rotate(ang); x.strokeStyle = c(k); x.lineWidth = s2 * 0.28; x.lineCap = 'round';
+      let h = seed * 2654435761 >>> 0; const rnd = () => (h = (h * 1103515245 + 12345) >>> 0) / 4294967296; const P2 = () => [(Math.floor(rnd() * 3) - 1) * s2 * 0.5, (Math.floor(rnd() * 3) - 1) * s2 * 0.6];
+      const n = 2 + (rnd() < 0.5 ? 1 : 0); for (let i = 0; i < n; i++) { const a = P2(), b = P2(); if (a[0] === b[0] && a[1] === b[1]) continue; x.beginPath(); x.moveTo(...a); x.lineTo(...b); x.stroke(); }
+      if (rnd() < 0.4) { x.fillStyle = c(k); x.beginPath(); x.arc(...P2(), s2 * 0.18, 0, 7); x.fill(); } x.restore(); },
+    runeRing: (x, c, k, r, n, s2, seed) => { for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + i / n * Math.PI * 2; MG.rune(x, c, k, Math.cos(a) * r, Math.sin(a) * r, s2, seed + i * 7, a + Math.PI / 2); } },
+    dots: (x, c, k, r, n, d) => { x.fillStyle = c(k); for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (i + 0.5) / n * Math.PI * 2; PG.dot(x, Math.cos(a) * r, Math.sin(a) * r, d); } },
+  };
+  const P_DESIGNS = [
+    { name: '리본 하트 로켓', shape: 0, pal: { rim: '금', face: '연핑크', rib: '핑크', g4: '루비', g5: '아쿠아', g6: '자수정' }, art: (x, c) => {
+        for (let i = 0; i < 12; i++) { const a = -Math.PI / 2 + i / 12 * Math.PI * 2, px = Math.cos(a) * 15.2, py = Math.sin(a) * 15.2;
+          if (i % 3 === 0) PG.gemHeart(x, c, px, py + 0.3, 1.5, 4); else if (i % 3 === 1) PG.gemDia(x, c, px, py, 1.3, 5); else PG.gemRound(x, c, px, py, 1.1, 6); }
+        x.fillStyle = c(2); PG.heart(x, 0, 3, 9.6); PG.gemHeart(x, c, 0, 3, 7.6, 4); PG.shine(x, c, -3, 0, 2.2); x.fillStyle = c(7); PG.dot(x, 2.6, 6.5, 0.7);
+        PG.bow(x, c, 0, -6.2, 2.2, 3, 5); } },
+    { name: '날개 콤팩트 · 젤리 돔', shape: 0, pal: { rim: '금', face: '연핑크', rib: '흰', g4: '핑크', g5: '하늘', g6: '레몬' }, art: (x, c) => {
+        x.fillStyle = c(3); for (const sg of [1, -1]) { x.beginPath(); x.moveTo(sg * 9, -3); x.bezierCurveTo(sg * 12, -9, sg * 17, -10, sg * 18.5, -7); x.bezierCurveTo(sg * 16.5, -5, sg * 17, -2.5, sg * 15, -1.5); x.bezierCurveTo(sg * 16, 0.5, sg * 14, 2.5, sg * 11, 2); x.closePath(); x.fill();
+          x.fillStyle = c(1); x.fillRect(sg > 0 ? 11 : -16, -5.5, 5, 0.6); x.fillRect(sg > 0 ? 11.5 : -15, -2.5, 3.5, 0.6); x.fillStyle = c(3); }
+        x.fillStyle = c(2); PG.dot(x, 0, 0, 10.6); x.fillStyle = c(1); PG.dot(x, 0, 0, 9.4);
+        PG.bubble(x, c, 0, 0, 6.6, 4);
+        for (let i = 0; i < 8; i++) { const a = -Math.PI / 2 + (i + 0.5) / 8 * Math.PI * 2; if (i % 2) { x.fillStyle = c(7); PG.dot(x, Math.cos(a) * 8.1, Math.sin(a) * 8.1, 0.7); } else PG.gemRound(x, c, Math.cos(a) * 8.1, Math.sin(a) * 8.1, 0.75, i % 4 ? 6 : 5); }
+        PG.bow(x, c, 0, -12.5, 1.25, 4, 5); PG.gemHeart(x, c, 0, 12.4, 1.6, 4); } },
+    { name: '크리스탈 별 지팡이', shape: 0, pal: { rim: '금', face: '라벤더', rib: '하늘', g4: '아쿠아', g5: '진핑크', g6: '레몬' }, art: (x, c) => {
+        x.fillStyle = c(2); x.save(); x.rotate(-0.55); x.fillRect(-1.2, 2, 2.4, 14); x.fillStyle = c(5); for (let i = 0; i < 4; i++) x.fillRect(-1.2, 4 + i * 3, 2.4, 1.1); x.fillStyle = c(7); PG.dot(x, 0, 16.5, 1.4); x.restore();
+        x.fillStyle = c(2); PG.star(x, -2.5, -2.5, 10.5, 0.52); x.fillStyle = c(6); PG.star(x, -2.5, -2.5, 8.8, 0.52);
+        PG.bubble(x, c, -2.5, -2.5, 4.4, 4);
+        x.save(); x.translate(3.2, 5.6); x.rotate(-0.55); PG.bow(x, c, 0, 0, 1.35, 3, 5); x.restore();
+        x.fillStyle = c(7); PG.sparkle(x, 9, -11, 2.0); PG.sparkle(x, 12, -4, 1.3); PG.sparkle(x, -12, 6, 1.5); x.fillStyle = c(5); PG.star(x, 8, 10, 1.6); PG.star(x, -11, -11, 1.4); } },
+    { name: '티아라 · 리본', shape: 0, pal: { rim: '금', face: '흰', rib: '진핑크', g4: '아쿠아', g5: '루비', g6: '자수정' }, art: (x, c) => {
+        x.fillStyle = c(2); x.beginPath(); x.moveTo(-12, 0); x.quadraticCurveTo(0, -4, 12, 0); x.lineTo(13, -5); x.lineTo(8, -4.5); x.lineTo(6, -10); x.lineTo(3, -6); x.lineTo(0, -14); x.lineTo(-3, -6); x.lineTo(-6, -10); x.lineTo(-8, -4.5); x.lineTo(-13, -5); x.closePath(); x.fill();
+        x.fillStyle = c(1); x.beginPath(); x.moveTo(-10, -1.5); x.quadraticCurveTo(0, -4.8, 10, -1.5); x.lineTo(10, -2.4); x.quadraticCurveTo(0, -5.7, -10, -2.4); x.fill();
+        PG.gemDia(x, c, 0, -8, 2.4, 4); PG.gemRound(x, c, -5.7, -6.3, 1.4, 5); PG.gemRound(x, c, 5.7, -6.3, 1.4, 5); PG.gemRound(x, c, -10, -3.6, 1.1, 6); PG.gemRound(x, c, 10, -3.6, 1.1, 6); PG.shine(x, c, -0.8, -9, 1.1);
+        PG.pearls(x, c, 0, -14.5, 1, 1, 0, 0.1, 2, 1.1); PG.bow(x, c, 0, 5, 2.4, 3, 4); PG.pearls(x, c, 0, 0, 12.5, 13, Math.PI * 0.12, Math.PI * 0.88, 13, 0.8); } },
+    { name: '초승달 · 리본 · 진주', shape: 0, pal: { rim: '금', face: '하늘', rib: '라벤더', g4: '자수정', g5: '진핑크', g6: '레몬' }, art: (x, c) => {
+        x.fillStyle = c(2); x.beginPath(); x.arc(-1.5, 0.5, 12.5, 0, 7); x.arc(3.5, -2.5, 10.8, 0, 7, true); x.fill('evenodd');
+        x.fillStyle = c(6); x.beginPath(); x.arc(-1.5, 0.5, 11.2, 0, 7); x.arc(3.5, -2.5, 11.4, 0, 7, true); x.fill('evenodd');
+        PG.bubble(x, c, 4.5, 2.5, 4.4, 4); PG.pearls(x, c, 4.5, 2.5, 6.2, 6.2, -Math.PI * 0.95, Math.PI * 0.45, 12, 0.65);
+        PG.bow(x, c, -8.5, 8.5, 1.4, 3, 5); x.fillStyle = c(5); PG.star(x, 10, -9.5, 2.3); x.fillStyle = c(6); PG.star(x, 12.5, 8, 1.7); x.fillStyle = c(7); PG.sparkle(x, -3, -13, 1.6); PG.sparkle(x, 0.5, -7, 1.1); } },
+    { name: '꽃 보석 · 리본', shape: 12, pal: { rim: '금', face: '피치', rib: '민트', g4: '진핑크', g5: '레몬', g6: '하늘' }, art: (x, c) => {
+        x.fillStyle = c(3); for (const sg of [1, -1]) { x.beginPath(); x.ellipse(sg * 9.5, 8.5, 6, 2.4, sg * 0.55, 0, 7); x.fill(); }
+        for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / 5; x.fillStyle = c(2); x.beginPath(); x.ellipse(Math.cos(a) * 6.4, Math.sin(a) * 6.4, 5.4, 4, a, 0, 7); x.fill(); x.fillStyle = c(i % 2 ? 6 : 5); x.beginPath(); x.ellipse(Math.cos(a) * 6.6, Math.sin(a) * 6.6, 4.2, 2.9, a, 0, 7); x.fill(); }
+        PG.bubble(x, c, 0, 0, 3.8, 4);
+        for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + (i + 0.5) * 2 * Math.PI / 5; x.fillStyle = c(7); PG.dot(x, Math.cos(a) * 9.6, Math.sin(a) * 9.6, 0.9); }
+        PG.bow(x, c, 0, -12, 1.3, 3, 4); PG.ringGems(x, c, 15.5, 10, [5, 6], 0.9); } },
+  ];
+  // 그림 → 색 번호 마스크 (1 바탕 · 2 금속 · 3 리본 · 4~6 보석 · 7 진주/반짝), 보석마다 그라데이션 위치
+  function pArtMask(draw, k = 1) {
+    const S = 6, w = Math.round(38 * DETAIL), h = w, c = document.createElement('canvas'); c.width = w * S; c.height = h * S;
+    const x = c.getContext('2d'); x.translate(w * S / 2, h * S / 2); x.scale(S * DETAIL * 0.88 * k, S * DETAIL * 0.88 * k); x.lineJoin = 'round'; x.lineCap = 'round';
+    draw(x, n => `rgb(${n * 36},0,0)`);
+    const d = x.getImageData(0, 0, w * S, h * S).data, bits = new Uint8Array(w * h), cls = new Uint8Array(w * h);
+    for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++) { const cnt = new Array(8).fill(0);
+      for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) { const q = ((yy * S + j) * w * S + xx * S + i) * 4; if (d[q + 3] > 128) cnt[Math.min(7, Math.round(d[q] / 36))]++; }
+      let best = 0, bi = 0; for (let n = 1; n <= 7; n++) if (cnt[n] > best) { best = cnt[n]; bi = n; }
+      if (best > S * S * 0.4) { bits[yy * w + xx] = 1; cls[yy * w + xx] = bi; } }
+    const gy = new Float32Array(w * h), seen = new Uint8Array(w * h);
+    for (let i0 = 0; i0 < w * h; i0++) { if (!bits[i0] || seen[i0]) continue; const k0 = cls[i0], st = [i0], comp = []; seen[i0] = 1;
+      while (st.length) { const i = st.pop(); comp.push(i); const xx = i % w, yy = (i / w) | 0; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = xx + dx, ny = yy + dy, j = ny * w + nx; if (nx >= 0 && ny >= 0 && nx < w && ny < h && !seen[j] && bits[j] && cls[j] === k0) { seen[j] = 1; st.push(j); } } }
+      let y0 = 1e9, y1 = -1e9, x0 = 1e9, x1 = -1e9; for (const i of comp) { const yy = (i / w) | 0, xx = i % w; y0 = Math.min(y0, yy); y1 = Math.max(y1, yy); x0 = Math.min(x0, xx); x1 = Math.max(x1, xx); }
+      for (const i of comp) { const yy = (i / w) | 0, xx = i % w; gy[i] = (yy - y0) / Math.max(1, y1 - y0) * 0.7 + (xx - x0) / Math.max(1, x1 - x0) * 0.3; } }
+    return { w, h, bits, cls, gy };
+  }
+  // 동전 모양의 무늬 띠 안쪽에 그림이 다 들어가도록 줄임
+  const pArtCache = {};
+  function pArt(di, si) {
+    const key = di + ':' + si; if (pArtCache[key]) return pArtCache[key];
+    const sh = P_SHAPES[si][1], rho = sh ? sh.rho : (() => 0.985), draw = P_DESIGNS[di].art; let m = pArtMask(draw), k = 1;
+    for (let it = 0; it < 3; it++) { let worst = 1;
+      for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) if (m.bits[y * m.w + x]) for (const [ox, oy] of [[0, 0], [1, 0], [0, 1], [1, 1]]) {
+        const pu = x + ox - m.w / 2, pv = y + oy - m.h / 2, d = Math.hypot(pu, pv) || 1; worst = Math.min(worst, (0.64 * R * rho(Math.atan2(pv, pu)) - 1) / d); }
+      if (worst >= 0.995) break; k *= worst * 0.98; m = pArtMask(draw, k); }
+    return (pArtCache[key] = m);
+  }
+  // 바탕에 아주 옅게 새긴 마법진 4종 (7·8·9·10각 별)
+  const pBgCache = {};
+  function pBg(vi) {
+    if (pBgCache[vi]) return pBgCache[vi];
+    const S = 6, w = Math.round(38 * DETAIL), h = w, c = document.createElement('canvas'); c.width = w * S; c.height = h * S;
+    const x = c.getContext('2d'); x.translate(w * S / 2, h * S / 2); const k = 0.64 * R / (15 * DETAIL * 0.88); x.scale(S * DETAIL * 0.88 * k, S * DETAIL * 0.88 * k); x.lineCap = 'round';
+    const cc = () => '#000', n = [7, 8, 9, 10][vi];
+    MG.ring(x, cc, 1, 14.4, 0.32); MG.ring(x, cc, 1, 12.4, 0.26); MG.runeRing(x, cc, 1, 13.4, 22, 1.15, vi * 13 + 3);
+    MG.gram(x, cc, 1, n, n === 10 ? 3 : 2, 12.2, 0.28); MG.poly(x, cc, 1, n, 12.2, 0.24); MG.ring(x, cc, 1, 7.2, 0.26); MG.ring(x, cc, 1, 4.2, 0.22);
+    return (pBgCache[vi] = maskFromCanvas(x, w, h, S, 0.3));
+  }
+  // 뒷면 "No. / 번호 / Coin" — 모든 코인 같은 글자 크기, 좁은 모양은 번호를 줄바꿈
+  let P_NUM_FS = 0;
+  // 뒷면 번호용 도트 글꼴 (5×7, 2배로 키워 또렷하게)
+  const PXF = {
+    '0': ['01110','10001','10011','10101','11001','10001','01110'], '1': ['00100','01100','00100','00100','00100','00100','01110'],
+    '2': ['01110','10001','00001','00010','00100','01000','11111'], '3': ['11110','00001','00001','01110','00001','00001','11110'],
+    '4': ['00010','00110','01010','10010','11111','00010','00010'], '5': ['11111','10000','11110','00001','00001','10001','01110'],
+    '6': ['00110','01000','10000','11110','10001','10001','01110'], '7': ['11111','00001','00010','00100','01000','01000','01000'],
+    '8': ['01110','10001','10001','01110','10001','10001','01110'], '9': ['01110','10001','10001','01111','00001','00010','01100'],
+    ',': ['000','000','000','000','011','011','110'], '.': ['00','00','00','00','00','11','11'],
+    'N': ['10001','11001','10101','10011','10001','10001','10001'], 'o': ['00000','00000','01110','10001','10001','10001','01110'],
+    'C': ['01110','10001','10000','10000','10000','10001','01110'], 'i': ['010','000','110','010','010','010','111'],
+    'n': ['00000','00000','10110','11001','10001','10001','10001'] };
+  const PXK = 2, PXGAP = 3;
+  function pixelText(lines, w, h, tight = false) {
+    const CG = tight ? 1 : PXK, LG = tight ? 1 : PXGAP;                       // 좁은 모양: 글자 크기는 그대로, 자간·행간만 좁게
+    const bits = new Uint8Array(w * h), lw = t => [...t].reduce((a, ch) => a + (PXF[ch] || PXF['.'])[0].length * PXK + CG, -CG);
+    const tot = lines.length * 7 * PXK + (lines.length - 1) * LG; let y0 = Math.round(h / 2 - tot / 2);
+    for (const [t] of lines) {
+      let x0 = Math.round(w / 2 - lw(t) / 2);
+      for (const ch of t) { const g = PXF[ch] || PXF['.'];
+        for (let r = 0; r < 7; r++) for (let c = 0; c < g[r].length; c++) if (g[r][c] === '1')
+          for (let dy = 0; dy < PXK; dy++) for (let dx = 0; dx < PXK; dx++) { const X = x0 + c * PXK + dx, Y = y0 + r * PXK + dy; if (X >= 0 && X < w && Y >= 0 && Y < h) bits[Y * w + X] = 1; }
+        x0 += g[0].length * PXK + CG; }
+      y0 += 7 * PXK + LG;
+    }
+    const m = { w, h, bits, cls: new Uint8Array(w * h) }; for (let i = 0; i < w * h; i++) if (bits[i]) m.cls[i] = 2; return m;
+  }
+  function pBack(n, shape) {
+    const rho = shape && shape.rho ? shape.rho : (() => 0.985), S = 6, w = Math.round(38 * DETAIL), h = w;
+    let TIGHT = false; const build = (lines, fs) => pixelText(lines, w, h, TIGHT);
+    const buildOld = (lines, fs) => { const c = document.createElement('canvas'); c.width = w * S; c.height = h * S; const x = c.getContext('2d');
+      x.fillStyle = '#000'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      const gap = fs * 0.2, tot = lines.reduce((a, l) => a + l[1] * fs, 0) + gap * (lines.length - 1); let y = h * S / 2 - tot * S / 2;
+      lines.forEach(([t, k]) => { const f = k * fs * S; x.font = `900 ${f}px ${FAM}`; y += f / 2; x.fillText(t, w * S / 2, y); y += f / 2 + gap * S; });
+      const m = maskFromCanvas(x, w, h, S, 0.45); m.cls = new Uint8Array(w * h); for (let i = 0; i < w * h; i++) if (m.bits[i]) m.cls[i] = 2; return m; };
+    const fitsIn = (m, r2) => { for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) if (m.bits[y * m.w + x]) for (const [ox, oy] of [[0, 0], [1, 0], [0, 1], [1, 1]]) {
+        const pu = x + ox - m.w / 2, pv = y + oy - m.h / 2; if (Math.hypot(pu, pv) > 0.64 * R * r2(Math.atan2(pv, -pu)) - 1) return false; } return true; };
+    if (!P_NUM_FS) { let lo = 2, hi = 9 * DETAIL; for (let it = 0; it < 8; it++) { const md = (lo + hi) / 2; if (fitsIn(build([['No.', 0.8], ['8,888,888,888', 1], ['Coin', 0.8]], md), () => 0.985)) lo = md; else hi = md; } P_NUM_FS = lo * 0.96; }
+    const g = n.toLocaleString('en-US').split(','), tries = [[g.join(',')]];
+    if (g.length > 2) tries.push([g.slice(0, Math.ceil(g.length / 2)).join(',') + ',', g.slice(Math.ceil(g.length / 2)).join(',')]);
+    if (g.length > 3) tries.push([g.slice(0, 2).join(',') + ',', g.slice(2).join(',')], [g[0] + ',', g.slice(1, 3).join(',') + ',', g.slice(3).join(',')]);
+    if (g.length > 2) tries.push(g.map((p, i) => p + (i < g.length - 1 ? ',' : '')));
+    for (const tight of [false, true]) { TIGHT = tight;
+      for (const t of tries) for (const withLabels of [true, false]) {
+        const lines = (withLabels ? [['No.', 0.8]] : []).concat(t.map(v => [v, 1]), withLabels ? [['Coin', 0.8]] : []);
+        const m = build(lines, P_NUM_FS); if (fitsIn(m, rho)) return m;
+      } }
+    // 그래도 안 들어가면: 경계를 가장 적게 넘는 배치
+    { let best = null, bo = 1e9; TIGHT = true;
+      for (const t of tries) { const m = build(t.map(v => [v, 1]), 0); let o = 0;
+        for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) if (m.bits[y * m.w + x]) { const pu = x - m.w / 2, pv = y - m.h / 2, d = Math.hypot(pu, pv) - (0.64 * R * rho(Math.atan2(pv, -pu)) - 1); if (d > 0) o += d; }
+        if (o < bo) { bo = o; best = m; } }
+      return best; }
+    return build(tries[tries.length - 1].map(v => [v, 1]), P_NUM_FS);
+  }
+  // 일련번호 → 조합 (곱셈 순열, 서로 다른 번호는 서로 다른 조합)
+  const P_TOTAL = BigInt(P_DESIGNS.length) * 18n ** 4n * 12n * 3n * 12n * 8n * 4n, P_K = 2654435761n, P_C = 977777777n;
+  function pendSpec(n) {
+    let id = (BigInt(n) * P_K + P_C) % P_TOTAL;
+    const take = m => { const v = Number(id % BigInt(m)); id /= BigInt(m); return v; };
+    const shape = take(8), metal = take(3), band = take(12), bg = take(4), face = take(12), design = take(P_DESIGNS.length), gems = [0, 0, 0, 0].map(() => take(18));
+    return { shape, metal, band, bg, face, design, gems };
+  }
   const artCache = {};
   // 테두리를 따라 둥글게 쓰기 (글자를 하나씩 돌려서 배치). 글자가 이어지는 문자(아랍·히브리·인도·태국 등)는 곧게 씀
   const JOINED = /[֐-ࣿऀ-෿฀-࿿က-႟ក-៿]/;
@@ -1372,6 +1696,7 @@
   // ---------- 도트 반짝이 ----------
   // 프레임 0~3: 점 → 십자 → 큰 십자 → 큰 별
   const SPK = { W: '#ffffff', L: '#fff3a0', G: '#ffd23f', D: '#e8951e' };
+  const SPK_P = { W: '#ffffff', L: '#ffd6f0', G: '#ff7ac0', D: '#b77bff' };   // 공주풍 핑크 별
   const SPARK_FRAMES = [
     [[0,0,'W']],
     [[0,0,'W'],[1,0,'L'],[-1,0,'L'],[0,1,'L'],[0,-1,'L']],
@@ -1380,9 +1705,9 @@
      [3,0,'G'],[-3,0,'G'],[0,3,'G'],[0,-3,'G'],[4,0,'D'],[-4,0,'D'],[0,4,'D'],[0,-4,'D'],
      [1,1,'G'],[-1,1,'G'],[1,-1,'G'],[-1,-1,'G']],
   ];
-  function drawSpark(x, y, f) {
+  function drawSpark(x, y, f, pal = SPK) {
     if (f < 0) return; x = Math.round(x); y = Math.round(y);
-    for (const [dx, dy, c] of SPARK_FRAMES[f]) { sctx.fillStyle = SPK[c]; sctx.fillRect(x + dx, y + dy, 1, 1); }
+    for (const [dx, dy, c] of SPARK_FRAMES[f]) { sctx.fillStyle = pal[c]; sctx.fillRect(x + dx, y + dy, 1, 1); }
   }
   const TWINKLE = [0,1,2,3,3,2,1,0,-1,-1,-1,-1,-1,-1];
   // 배경 반짝이: 한 번 반짝이고 나면 동전 주변의 새 랜덤 위치로 옮겨감
@@ -1644,7 +1969,12 @@
   let chargeT = 0, popT = 0, nextChargeTick = 0, nextTickSnd = 0;
   let shakeX = 0, shakeY = 0, shakeQ = FRONT, nextShake = 0;
   let driftX = 0, driftY = 0, driftTX = 0, driftTY = 0, nextDrift = 0, longBuzz = false;
-  const inflow = []; let inflowAcc = 0;                                    // 동전으로 빨려 들어오는 빛 알갱이
+  const inflow = []; let inflowAcc = 0;
+  // 마법 에너지 색: [머리(밝음), 몸통, 꼬리] — 핑크·라일락·민트·피치
+  // 리본체조 리본 색: [머리, 몸통, 꼬리] — 핑크와 화이트 그라데이션만
+  const MAGIC = [[[255,255,255],[255,170,215],[255,95,170]], [[255,255,255],[255,205,232],[255,130,195]],
+                 [[255,240,248],[255,120,190],[255,200,230]]];
+  const mix3 = (c, u) => { const [a, b] = u < 0.5 ? [c[0], c[1]] : [c[1], c[2]]; return [0, 1, 2].map(i => Math.round(a[i] + (b[i] - a[i]) * (u < 0.5 ? u * 2 : (u - 0.5) * 2))); };                                    // 동전으로 빨려 들어오는 빛 알갱이
   function startCharge() {
     const m = wLen(); chargeDir = m > 1e-6 ? [W[0] / m, W[1] / m] : chargeDir; chargeW0 = Math.max(2, m); chargeSpeed = chargeW0;   // 돌던 방향 그대로
     phase = 'charge'; W = [0, 0]; chargeT = 0; nextChargeTick = HOLD_DUR; nextShake = 0; nextTickSnd = HOLD_DUR;
@@ -1681,22 +2011,22 @@
     if (p > 0 && chargeT >= nextTickSnd) { nextTickSnd = chargeT + (0.16 - 0.125 * p); tick(5 + p * 8, 0.06 + p * 0.07); }
     // 빛 알갱이가 모여듦
     // 멀리서 빛 줄기가 소용돌이치며 끌려 들어옴 — 끝으로 갈수록 많고 빠르게
-    inflowAcc += dt * (6 + 110 * p ** 1.3);
+    inflowAcc += dt * (3 + 22 * p ** 1.3);                                  // 리본은 적고 길게
     while (inflowAcc >= 1) {
       inflowAcc -= 1;
-      inflow.push({ a: Math.random() * Math.PI * 2, r: R * (2.8 + Math.random() * 3), sw: (chargeDir[1] >= 0 ? 1 : -1) * (0.25 + Math.random() * 0.45), pull: 0.7 + Math.random() * 0.6, tr: [], big: Math.random() < 0.18 + 0.3 * p });
+      inflow.push({ a: Math.random() * Math.PI * 2, r: R * (2.8 + Math.random() * 3), sw: chargeDir[1] >= 0 ? 1 : -1, pull: 0.9 + Math.random() * 0.2, tr: [], wph: Math.random() * 7, wf: 5 + Math.random() * 4, big: Math.random() < 0.18 + 0.3 * p, hue: MAGIC[Math.floor(Math.random() * MAGIC.length)] });
     }
     if (chargeT >= HOLD_DUR + CHARGE_DUR) reveal();
   }
   function reveal() {
-    phase = 'pop'; popT = 0; W = [0, 0]; revealT = 0; inflow.length = 0; inflowAcc = 0;
-    Q = Math.abs(Q[0]) >= Math.abs(Q[2]) ? FRONT.slice() : [0, 0, 1, 0];
+    phase = 'pop'; popT = 0; W = [0, 0]; revealT = 0; inflowAcc = 0;   // 리본은 터지면서 자연스럽게 사라짐
+    Q = FRONT.slice();                                                    // 뽑힌 코인은 늘 앞면으로
     // 팡! — 가장 센 진동 + 쿵 + 차임
     try { if (vibOn) { const k = 0.3 + 0.7 * vibVol / 100; navigator.vibrate([0, Math.round(180 * k), 50, Math.round(90 * k)]); } } catch (e) {}
     thud(); setTimeout(chime, 120); burst(22, 1.4);
     const n = nextSerial(), [name, col, why] = rarity(n);
     curLook = lookOf(n); pendingCoin = { n, name }; { const lk = curLook; setTimeout(() => lk.mask, 700); }   // 보관을 눌러야 보관함에 저장 · 뒷면 글씨는 터진 뒤 준비
-    cnameEl.hidden = true; document.getElementById('rWord').textContent = curLook.phrase;
+    cnameEl.hidden = true; document.getElementById('rWord').textContent = '';
     tierEl.textContent = name + ' 등급'; tierEl.style.background = col + '33'; tierEl.style.color = col; tierEl.style.border = '1px solid ' + col;
     serialEl.textContent = 'No. ' + n.toLocaleString('en-US') + ' Coin'; whyEl.textContent = why;
     if (name !== '일반') setTimeout(() => burst(29, 1.5), 300);
@@ -1719,13 +2049,14 @@
 
     // 그림자 (도트)
     const sw = Math.round(R * (0.7 + 0.3 * faceZ) + (phase === 'settle' ? 4 * DETAIL : 0));
-    sctx.fillStyle = 'rgba(8,6,24,0.55)';
+    sctx.fillStyle = 'rgba(150,80,140,0.28)';
     const shy = ccy + R + Math.round(6 * DETAIL);
     { const sh = Math.round(2 * DETAIL); for (let dy = -sh; dy <= sh; dy++) { const w = Math.round(sw * Math.sqrt(Math.max(0, 1 - (dy / (sh + 0.6)) ** 2))); sctx.fillRect(ccx - w, shy + dy, w * 2, 1); } }
 
     // 배경 반짝이 (회전이 빠를수록 자주)
-    const speedK = Math.min(1, wLen() / MAX_OMEGA);
-    const stepT = 0.11 - speedK * 0.05;
+    const cP = phase === 'charge' ? chargeP() : -1;
+    const speedK = cP >= 0 ? cP : Math.min(1, wLen() / MAX_OMEGA);
+    const stepT = cP >= 0 ? 0.16 - 0.13 * cP ** 1.4 : 0.11 - speedK * 0.05;   // 모으는 동안: 천천히 → 점점 빠르게 반짝
     for (const s of ambient) {
       s.p += dt / stepT;
       if (s.p >= 8) { placeSpark(s, false); continue; }                        // 반짝임 끝 → 새 자리로
@@ -1745,7 +2076,7 @@
       drawCoin = false;                                                        // 번쩍! 동전 대신 하얀 원
     } else if (phase === 'result' && curLook) {
       const c = curLook, q = revealT, flash = Math.max(0, 1 - q / 0.4);
-      renderCoin(1, qMul(qAxis([1, 0, 0], 0.35 * Math.exp(-q * 5) * Math.sin(q * 14)), Q), false, flash > 0 ? whiten(c.pal, flash) : c.pal, c.outline, c._m || null, flash > 0 && c.side ? whiten(c.side, flash) : c.side, c.gem, c.front, c.shape, c.edge, flash > 0 ? { ...c.sp, zp: c.sp.zp.map(p2 => whiten(p2, flash)) } : c.sp);
+      renderCoin(1, qMul(qAxis([1, 0, 0], 0.35 * Math.exp(-q * 5) * Math.sin(q * 14)), Q), false, flash > 0 ? whiten(c.pal, flash) : c.pal, c.outline, c._m || null, flash > 0 && c.side ? whiten(c.side, flash) : c.side, c.gem, c.front, c.shape, c.edge, flash > 0 ? { ...c.sp, zp: c.sp.zp.map(p2 => whiten(p2, flash)), pend: { ...c.sp.pend, pals: c.sp.pend.pals.map(p2 => p2 && !p2.grad ? whiten(p2, flash) : p2) } } : c.sp);
       coinScale = 1 + 0.3 * Math.exp(-q * 5.5) * Math.cos(q * 15);           // 통! 튀어나오며 천천히 출렁
     } else renderCoin(tilt, Q, true);                                        // 결과 전: 물음표 금화
     if (drawCoin) {
@@ -1755,43 +2086,59 @@
     }
     // 팡! 하얀 원 → 퍼지는 금빛 고리
     // 팡! 하얀 원 → 물결처럼 번지는 고리 여러 겹 (화면 안에서만 퍼져서 잘리지 않음)
-    if (phase === 'pop' || (phase === 'result' && revealT < 1.3)) {
+    if (phase === 'pop' || (phase === 'result' && revealT < 2.1)) {
       const tau = phase === 'pop' ? popT : POP_DUR + revealT;
-      const maxR = Math.max(R + 4, Math.min(ccx, SW - ccx, ccy, SH - ccy) - 2);
+      const maxR = Math.max(R + 4, Math.min(ccx, SW - ccx, ccy, SH - ccy) - 3);   // 화면 안에서 가장 넓게 퍼지고 가장자리 전에 사라짐 (안 잘림)
       const sh = curLook && curLook.shape && curLook.shape.rho, shR = a => sh ? sh(a) / 0.985 : 1;   // 뽑힌 코인 모양 그대로
       if (phase === 'pop') { const rr = R + 3 * DETAIL * (popT / POP_DUR); sctx.fillStyle = '#ffffff'; sctx.beginPath();
         for (let i = 0; i <= 180; i++) { const a = i / 180 * Math.PI * 2 - Math.PI, r1 = rr * shR(a); sctx.lineTo(ccx + Math.cos(a) * r1, ccy + Math.sin(a) * r1); } sctx.fill(); }
-      const RIP = [[0.0, '#ffffff', 2.4], [0.16, '#fff3a0', 1.8], [0.32, '#ffd23f', 1.3], [0.5, '#e8951e', 1.0]];
+      const RIP = [[0.0, '#ffffff', 2.6], [0.18, '#ffd6ec', 2.0], [0.36, '#ff9ccc', 1.5], [0.54, '#ff6fb0', 1.2]];
       for (const [t0, col, th0] of RIP) {
-        const k = (tau - t0) / 0.95; if (k <= 0 || k >= 1) continue;
+        const k = (tau - t0) / 1.6; if (k <= 0 || k >= 1) continue;
         const e = 1 - (1 - k) ** 2.4, rad = R * 0.9 + (maxR - R * 0.9) * e, th = Math.max(0.5, th0 * (1 - k * 0.75)) * DETAIL;
         const wob = (1 - k) * 0.9 * DETAIL, ph = tau * 9 + t0 * 20;
-        sctx.fillStyle = col;
+        sctx.fillStyle = col; sctx.globalAlpha = Math.max(0, 1 - k ** 1.3);           // 퍼지면서 점점 옅어짐
         const N = Math.ceil(2 * Math.PI * rad * 1.5);
         for (let i = 0; i < N; i++) {
           const a = i / N * Math.PI * 2 - Math.PI, r0 = rad * shR(a) + wob * Math.sin(a * 6 + ph);
           if (k > 0.6 && ((i * 7) % 11) < (k - 0.6) * 25) continue;            // 끝에선 점점 흩어지며 사라짐
           for (let w = -th / 2; w <= th / 2; w += 0.8) sctx.fillRect(Math.round(ccx + Math.cos(a) * (r0 + w)), Math.round(ccy + Math.sin(a) * (r0 + w)), 1, 1);
         }
+        sctx.globalAlpha = 1;
       }
     }
     // 모여드는 빛 알갱이
     {
       const pc = phase === 'charge' ? chargeP() : 1, TRC = ['#fff3a0', '#ffd23f', '#e8951e', '#a8601a'];
+      // 리본 길이: 모으기 시작은 기본 길이 → 하얗게 될수록 길어져 폭발 직전엔 약 3.5배 / 터지면 짧아지며 옅어져 사라짐
+      const fk = phase === 'charge' ? 1 : phase === 'pop' || phase === 'result' ? Math.max(0, 1 - (phase === 'pop' ? popT : POP_DUR + revealT) / 0.55) : 0;
+      if (fk <= 0) inflow.length = 0;
+      const ML = Math.max(2, Math.round(46 * (1 + 2.5 * (phase === 'charge' ? chargeP() : 1) ** 1.6) * (0.35 + 0.65 * fk)));
       for (let i = inflow.length - 1; i >= 0; i--) {
         const b = inflow[i], near = R / b.r;                                   // 가까울수록 세게 끌려옴 (중력처럼)
-        b.r -= (18 + 70 * pc) * DETAIL * b.pull * (0.35 + near * near * 1.6) * dt;
-        b.a += b.sw * (0.6 + near * 2.2) * dt;                                 // 다가올수록 빠르게 휘감김
-        const x = ccx + Math.cos(b.a) * b.r, y = ccy + Math.sin(b.a) * b.r * 0.92;
-        if (dt > 0) { b.tr.unshift([x, y]); if (b.tr.length > 26) b.tr.pop(); }
-        if (b.r < R * 0.95) { if (b.big) drawSpark(x, y, 1); inflow.splice(i, 1); continue; }
+        // 태풍 소용돌이처럼: 모두 같은 방향으로 매끈한 나선을 그리며 천천히 안으로 (안쪽일수록 조금 더 빨리 돎)
+        b.a += b.sw * (1.1 + 3.2 * pc) * Math.pow(R * 2.2 / b.r, 0.6) * dt;
+        b.r -= b.r * (0.4 + 1.1 * pc) * b.pull * dt;
+        const rw = b.r;
+        const x = ccx + Math.cos(b.a) * rw, y = ccy + Math.sin(b.a) * rw;
+        if (dt > 0) b.tr.unshift([x, y]); while (b.tr.length > ML) b.tr.pop();
+        if (b.r < R * 0.95) { if (b.big) drawSpark(x, y, 1, SPK_P); inflow.splice(i, 1); continue; }
         // 꼬리: 지나온 자리를 따라 이어지는 빛줄기
-        for (let k = b.tr.length - 1; k >= 1; k--) {
+        // 꼬리: 머리는 굵고 하얗게 빛나고, 뒤로 갈수록 핑크→라일락으로 가늘고 투명하게 (마법 에너지 리본)
+        const L = b.tr.length, W0 = b.big ? 5 : 4;
+        for (let k = L - 1; k >= 1; k--) {
           const [x0, y0] = b.tr[k], [x1, y1] = b.tr[k - 1], n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0)));
-          sctx.fillStyle = TRC[Math.min(3, Math.floor(k / 6.5))];
-          for (let j = 0; j < n; j++) sctx.fillRect(Math.round(x0 + (x1 - x0) * j / n), Math.round(y0 + (y1 - y0) * j / n), 1, 1);
+          const u = k / ML, [cr, cg, cb] = mix3(b.hue, Math.min(1, u * 1.2 + 0.08)), al = Math.min(1, (1 - u) * 1.05 + 0.05) * fk, w = Math.max(1, Math.round(W0 * (1 - u) + 0.4));
+          if (w >= 2 && (ML < 80 || (k & 1) === 0)) {     // 은은한 빛 번짐 (길 때는 한 칸 걸러서 가볍게)
+            sctx.fillStyle = `rgba(${cr},${cg},${cb},${al * 0.18})`;
+            const g = w + 4; sctx.fillRect(Math.round(x0 - g / 2), Math.round(y0 - g / 2), g, g);
+          }
+          sctx.fillStyle = `rgba(${cr},${cg},${cb},${al})`;
+          for (let j = 0; j < n; j++) sctx.fillRect(Math.round(x0 + (x1 - x0) * j / n - w / 2), Math.round(y0 + (y1 - y0) * j / n - w / 2), w, w);
         }
-        drawSpark(x, y, b.big && near > 0.55 ? 1 : 0);
+        if (fk < 1) continue;
+        sctx.fillStyle = '#ffffff'; sctx.fillRect(Math.round(x - 1), Math.round(y - 1), 2, 2);
+        drawSpark(x, y, b.big && near > 0.55 ? 1 : 0, SPK_P);
       }
     }
     // 정면일 때 테두리 위 반짝 (도트 글린트)
@@ -1906,7 +2253,6 @@
     document.getElementById('dSerial').innerHTML = 'No. ' + fmt(c.n) + ' <span class="coinw">Coin</span>';
     document.getElementById('dWhy').textContent = why;
     
-    document.getElementById('dWord').textContent = lookOf(c.n).phrase;
     document.getElementById('dWhen').textContent = fmtDate(c.t) + '에 뽑음';
     vDetail.classList.add('open'); buzz(10, 0);
   }
@@ -1968,8 +2314,36 @@
   }
   let fQ = FRONT.slice(), fW = [0, 0], ftW = [0, 0], fDrag = false, fLX = 0, fLY = 0, fLT = 0, fAcc = 0, fCross = 0;
   let fLook = null;
+  // ---------- 반짝이: 동전 표면에 붙어서 동전과 같은 속도로 같이 돎 (손가락 위치와 무관) ----------
+  const fSp = []; let fSpAcc = 0;
+  const SP_COL = [[255,255,255],[255,120,190],[255,200,80],[255,170,215],[255,180,150],[255,255,255]];   // 따뜻한 색만
+  function sparkUpdate(dt, m) {
+    fSpAcc += Math.min(40, m > 1.2 ? m * 1.6 : 0) * dt;                      // 빨리 돌수록 많이
+    const life = 1 / (1 + m * 0.13);                                          // 빨리 돌수록 빨리 반짝이고 사라짐
+    while (fSpAcc >= 1) {
+      fSpAcc -= 1;
+      const a = Math.random() * Math.PI * 2, d = R * (1.12 + Math.random() * 0.38);   // 동전 둘레에서 떨어진 자리 (화면 기준, 동전과 같이 돌지 않음)
+      fSp.push({ x: Math.cos(a) * d, y: Math.sin(a) * d, t: 0, life: life * (0.8 + Math.random() * 0.5),
+                 c: SP_COL[Math.floor(Math.random() * SP_COL.length)], big: Math.random() < 0.6 });
+    }
+    for (let i = fSp.length - 1; i >= 0; i--) { const s = fSp[i]; s.t += dt; if (s.t >= s.life) fSp.splice(i, 1); }
+    if (fSp.length > 160) fSp.splice(0, fSp.length - 160);
+  }
+  function sparkDraw() {
+    if (!fSp.length) return;
+    const cx = Math.round(FW / 2 + fposX), cy = Math.round(FH / 2 + fposY);   // 동전 위치만 따라감
+    for (const s of fSp) {
+      const sx = Math.round(cx + s.x), sy = Math.round(cy + s.y);
+      const ph = s.t / s.life, k = ph < 0.3 ? ph / 0.3 : 1 - (ph - 0.3) / 0.7;   // 반짝 켜졌다 사라짐
+      const arm = s.big ? Math.round(k * 5) : Math.round(k * 3), [r, g, b] = s.c;
+      dctx.fillStyle = `rgba(${r},${g},${b},${Math.min(1, 0.35 + k)})`;
+      dctx.fillRect(sx, sy, 1, 1);
+      for (let j = 1; j <= arm; j++) { dctx.fillRect(sx + j, sy, 1, 1); dctx.fillRect(sx - j, sy, 1, 1); dctx.fillRect(sx, sy + j, 1, 1); dctx.fillRect(sx, sy - j, 1, 1); }
+      if (arm >= 2) { dctx.fillStyle = `rgba(${r},${g},${b},${0.55 * k})`; const d = s.big && arm >= 4 ? 2 : 1; for (let j = 1; j <= d; j++) { dctx.fillRect(sx - j, sy - j, 1, 1); dctx.fillRect(sx + j, sy - j, 1, 1); dctx.fillRect(sx - j, sy + j, 1, 1); dctx.fillRect(sx + j, sy + j, 1, 1); } }
+    }
+  }
   function fidgetOpen(c) {
-    fLook = lookOf(c.n);
+    fLook = lookOf(c.n); fSp.length = 0;
     fQ = FRONT.slice(); fW = [0, 0]; ftW = [0, 0]; fposX = fposY = ftgtX = ftgtY = 0;
     requestAnimationFrame(() => { sizeFidget(); fidgetDraw(); });
     fidgetDraw();
@@ -1977,6 +2351,7 @@
   function fidgetDraw() {
     renderCoin(1, fQ, false, fLook.pal, fLook.outline, fLook.mask, fLook.side, fLook.gem, fLook.front, fLook.shape, fLook.edge, fLook.sp); dctx.clearRect(0, 0, FW, FH);
     dctx.drawImage(coinCv, Math.round(FW / 2 - CWc / 2 + fposX), Math.round(FH / 2 - CHc / 2 + fposY));
+    sparkDraw();
   }
   const fCoinW = () => (2 * R * P) / DPR;
   dCv.addEventListener('pointerdown', e => { audio(); fDrag = true; dCv.setPointerCapture(e.pointerId); fLX = e.clientX; fLY = e.clientY; fLT = performance.now(); ftW = [0, 0]; fFinger(e); e.stopPropagation(); });
@@ -2033,6 +2408,7 @@
       fAcc += m * dt; const cc = Math.floor(fAcc / (Math.PI / 2));
       if (cc !== fCross) { fCross = cc; if (m > 0.6) { tick(m, 0.035 + Math.min(0.04, 1 / (m + 1))); buzz(m > 10 ? 8 : 12, 50); } }
     }
+    sparkUpdate(dt, fAuto ? 0 : m);
     fidgetDraw();
   }
 
@@ -2046,6 +2422,7 @@
   resize(); requestAnimationFrame(frame);
 })();
 </script>
+
 <script>
   // 앱으로 설치·오프라인 실행을 위한 서비스 워커 등록
   if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));

@@ -7,8 +7,8 @@
   "scope": "./",
   "display": "fullscreen",
   "orientation": "portrait",
-  "background_color": "#1d1a3a",
-  "theme_color": "#1d1a3a",
+  "background_color": "#ffe2f0",
+  "theme_color": "#ffbfe0",
   "lang": "ko",
   "categories": ["games", "entertainment"],
   "icons": [
