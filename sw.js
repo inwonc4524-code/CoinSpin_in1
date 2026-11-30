@@ -1,6 +1,6 @@
 // COIN SPIN 서비스 워커 — 한 번 열면 인터넷 없이도 실행되게 파일을 저장해 둠
 // 게임을 고쳐서 다시 올릴 때는 아래 버전 숫자를 하나 올리면 새 파일로 바뀜
-const CACHE = 'coinspin-v29';
+const CACHE = 'coinspin-v59';
 const FILES = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'];
 
 self.addEventListener('install', e => {
