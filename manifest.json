@@ -1,7 +1,7 @@
 {
-  "name": "COIN SPIN",
-  "short_name": "COIN SPIN",
-  "description": "83억 개 중 단 하나뿐인 픽셀 코인을 돌려서 뽑는 게임",
+  "name": "Magic×Magic Coin Spin",
+  "short_name": "M★M Coin",
+  "description": "83억 개 중 단 하나뿐인 매직 코인을 돌려서 뽑는 게임",
   "id": "./",
   "start_url": "./",
   "scope": "./",
@@ -10,10 +10,28 @@
   "background_color": "#ffe2f0",
   "theme_color": "#ffbfe0",
   "lang": "ko",
-  "categories": ["games", "entertainment"],
+  "categories": [
+    "games",
+    "entertainment"
+  ],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
