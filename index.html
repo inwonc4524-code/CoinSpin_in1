@@ -14,8 +14,11 @@
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html,body { margin:0; height:100%; overflow:hidden; overscroll-behavior:none; }
   html { position:fixed; left:0; right:0; top:0; height:var(--lockH, 100%); }   /* 네비게이션 바가 잠깐 나타나도 화면 높이를 고정 (그 위로 겹쳐 보일 뿐 화면이 줄지 않음) */
-  #boot { position:fixed; inset:0; z-index:9999; background:inherit; transition:opacity .25s; }   /* 시작할 때 글씨·버튼이 다 그려질 때까지 가려 둠 */
-  #boot.off { opacity:0; pointer-events:none; }   /* 화면 밖에 숨겨 둔 보관함·상점 때문에 화면이 밀리지 않게 고정 */
+  #boot { position:fixed; inset:0; z-index:9999; background:#fff; display:flex; align-items:center; justify-content:center; transition:opacity .5s ease; }   /* v78 시작 화면: 하얀 배경에 로고 → 준비되면 사라지며 게임 */
+  #boot img { width:min(72vw, 360px); height:auto; image-rendering:pixelated; opacity:0; transform:scale(.92); animation:bootIn .6s ease-out .05s forwards; }
+  @keyframes bootIn { to { opacity:1; transform:scale(1); } }
+  #boot.off { opacity:0; pointer-events:none; }
+  #boot.off img { transform:scale(1.06); transition:transform .5s ease; }   /* 화면 밖에 숨겨 둔 보관함·상점 때문에 화면이 밀리지 않게 고정 */
   body {
     background: radial-gradient(ellipse at 50% 40%, var(--bg2), var(--bg1) 70%);
     color:#f4ecff; font-family: "CoinPixel", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
@@ -332,6 +335,7 @@
     <div class="rpm" id="rpm">0 RPM</div>
     <div class="count" id="count"></div>
   </header>
+  <script>/* v78: 시작 화면에 로고를 바로 띄움 (큰 게임 코드가 준비되기 전에) */ (function(){ var b = document.getElementById('boot'), l = document.querySelector('h1.logo img'); if (b && l && !b.firstChild) { var i = new Image(); i.src = l.src; i.alt = ''; b.appendChild(i); } })();</script>
   <div class="hint" id="hint"><i class="pt" id="hintT" data-s="12" data-st="btnw">동전을 아무 방향으로나 휙 밀어서 돌려보세요</i></div>
   <div class="empty boxs" id="emptyBox"><img class="ic" data-ic="lock" data-h="18" alt=""><i class="pt" data-s="14" data-st="btnw">뽑기권이 없어요</i></div>
   <div class="card boxs result" id="result" role="dialog" aria-live="polite">
@@ -3623,6 +3627,7 @@ const CR2 = (() => {
 
   // 메인 동전 그림 기억: 같은 각도·같은 코인이고 그 사이 다른 그림이 coinCv를 쓰지 않았으면 그대로 씀
   let mainKey = '', mainTag = -1;
+  let flashCv = null, flashCtx = null, glowCv = null, glowCtx = null;
   function mainCached(key, fn) { if (key === mainKey && cvTag === mainTag) return; fn(); mainKey = key; mainTag = cvTag; }
   // ---------- 그리기 ----------
   function draw(t, dt) {
@@ -3658,7 +3663,7 @@ const CR2 = (() => {
 
     // 동전
     const whiten = (pal, k) => pal.map(c => c.map(x => Math.round(x + (255 - x) * k)));
-    let coinScale = 1, drawCoin = true, coinAlpha = 1;
+    let coinScale = 1, drawCoin = true, coinAlpha = 1, resWob = 1, resFlash = 0;
     if (phase === 'charge') {
       const p = chargeP(), k = p ** 1.6;                                      // 점점 하얗게
       renderCoin(tilt, Q, true, whiten(PAL, k), OUTLINE.map(x => Math.round(x + (255 - x) * k * 0.85)));
@@ -3667,14 +3672,23 @@ const CR2 = (() => {
       drawCoin = false;                                                        // 번쩍! 동전 대신 하얀 원
     } else if (phase === 'result' && curLook) {
       const c = curLook, q = revealT, flash = Math.max(0, 1 - q / 0.4);
-      if (q > 2.5) mainCached('r' + (pendingCoin ? pendingCoin.n : serialEl.dataset.txt) + Q.map(v => v.toFixed(5)), () => renderCoin(1, Q, false, c.pal, c.outline, c._m || null, c.side, c.gem, c.front, c.shape, c.edge, c.sp)); else renderCoin(1, qMul(qAxis([1, 0, 0], 0.35 * Math.exp(-q * 5) * Math.sin(q * 14)), Q), false, flash > 0 ? whiten(c.pal, flash) : c.pal, c.outline, c._m || null, flash > 0 && c.side ? whiten(c.side, flash) : c.side, c.gem, c.front, c.shape, c.edge, flash > 0 ? { ...c.sp, zp: c.sp.zp.map(p2 => whiten(p2, flash)), pend: { ...c.sp.pend, pals: c.sp.pend.pals.map(p2 => p2 && !p2.grad ? whiten(p2, flash) : p2) } } : c.sp);
+      mainCached('r' + (pendingCoin ? pendingCoin.n : serialEl.dataset.txt) + Q.map(v => v.toFixed(5)), () => renderCoin(1, Q, false, c.pal, c.outline, c._m || null, c.side, c.gem, c.front, c.shape, c.edge, c.sp));   // 한 번만 그림 (v78)
+      if (q < 2.5) { resWob = Math.cos(0.35 * Math.exp(-q * 5) * Math.sin(q * 14)); resFlash = flash; }
       coinScale = 1 + 0.3 * Math.exp(-q * 5.5) * Math.cos(q * 15);           // 통! 튀어나오며 천천히 출렁
     } else if (!canDraw() && !pendingCoin) { mainCached('g' + tilt + Q.map(v => v.toFixed(5)), () => renderCoin(tilt, Q, true, GRAY_PAL, GRAY_OUT)); coinAlpha = 0.8; }   // 뽑기권 없음: 흐린 물음표 코인
     else mainCached('m' + tilt + Q.map(v => v.toFixed(5)), () => renderCoin(tilt, Q, true));   // 결과 전: 물음표 금화 (멈춰 있으면 다시 계산 안 함)
     if (drawCoin) {
       sctx.imageSmoothingEnabled = false;
       const w = Math.round(CWc * coinScale), h = Math.round(CHc * coinScale);
-      sctx.globalAlpha = coinAlpha; sctx.drawImage(coinCv, Math.round(ccx - w / 2 + jx), Math.round(ccy - h / 2 + jy), w, h);
+      let src = coinCv;
+      if (resFlash > 0) {                                                     // 번쩍임: 코인 모양 위에만 흰색을 덮음 (다시 그리지 않음)
+        if (!flashCv || flashCv.width !== CWc || flashCv.height !== CHc) { flashCv = document.createElement('canvas'); flashCv.width = CWc; flashCv.height = CHc; flashCtx = flashCv.getContext('2d'); }
+        flashCtx.globalCompositeOperation = 'copy'; flashCtx.drawImage(coinCv, 0, 0);
+        flashCtx.globalCompositeOperation = 'source-atop'; flashCtx.globalAlpha = resFlash; flashCtx.fillStyle = '#ffffff'; flashCtx.fillRect(0, 0, CWc, CHc);
+        flashCtx.globalAlpha = 1; flashCtx.globalCompositeOperation = 'source-over'; src = flashCv;
+      }
+      const hw = Math.max(1, Math.round(h * resWob));                         // 출렁임: 세로로 살짝 눌렀다 폄
+      sctx.globalAlpha = coinAlpha; sctx.drawImage(src, Math.round(ccx - w / 2 + jx), Math.round(ccy - hw / 2 + jy), w, hw);
       if (phase === 'result' && curLook && curLook.crown) { const rq = qMul(qAxis([1, 0, 0], 0.35 * Math.exp(-revealT * 5) * Math.sin(revealT * 14)), Q);
         if (drawCrownFor(curLook, rq, 1)) { const S = crownCv.width, ws = Math.round(S * coinScale); sctx.drawImage(crownCv, Math.round(ccx - ws / 2 + jx), Math.round(ccy - ws / 2 + jy), ws, ws); } }
       sctx.globalAlpha = 1;
@@ -3693,11 +3707,11 @@ const CR2 = (() => {
         const e = 1 - (1 - k) ** 2.4, rad = R * 0.9 + (maxR - R * 0.9) * e, th = Math.max(0.5, th0 * (1 - k * 0.75)) * DETAIL;
         const wob = (1 - k) * 0.9 * DETAIL, ph = tau * 9 + t0 * 20;
         sctx.fillStyle = col; sctx.globalAlpha = Math.max(0, 1 - k ** 1.3);           // 퍼지면서 점점 옅어짐
-        const N = Math.ceil(2 * Math.PI * rad * 1.5);
+        const N = Math.ceil(2 * Math.PI * rad * 1.05), TT = Math.max(1, Math.round(th));   // v78: 덜 찍고 두께만큼 한 번에
         for (let i = 0; i < N; i++) {
           const a = i / N * Math.PI * 2 - Math.PI, r0 = rad * shR(a) + wob * Math.sin(a * 6 + ph);
           if (k > 0.6 && ((i * 7) % 11) < (k - 0.6) * 25) continue;            // 끝에선 점점 흩어지며 사라짐
-          for (let w = -th / 2; w <= th / 2; w += 0.8) sctx.fillRect(Math.round(ccx + Math.cos(a) * (r0 + w)), Math.round(ccy + Math.sin(a) * (r0 + w)), 1, 1);
+          sctx.fillRect(Math.round(ccx + Math.cos(a) * r0 - TT / 2), Math.round(ccy + Math.sin(a) * r0 - TT / 2), TT, TT);
         }
         sctx.globalAlpha = 1;
       }
@@ -3740,7 +3754,15 @@ const CR2 = (() => {
       }
     }
     if (ribbonsDrawn) {                                                         // 빛 번짐: 흐린 빛 두 겹 + 겹치는 곳 더 밝게 + 선명한 리본
-      if (CAN_BLUR) { sctx.save(); sctx.filter = 'blur(3px)'; sctx.globalAlpha = 0.9; sctx.drawImage(rCv, 0, 0); sctx.filter = 'blur(7px)'; sctx.globalAlpha = 0.6; sctx.drawImage(rCv, 0, 0); sctx.restore(); }
+      if (CAN_BLUR) {                                                         // v78: 빛 번짐은 1/4 크기에서 흐리게 만든 뒤 키워서 덮음 (같은 모양, 훨씬 가벼움)
+        const gw = Math.max(1, Math.ceil(SW / 4)), gh = Math.max(1, Math.ceil(SH / 4));
+        if (!glowCv || glowCv.width !== gw || glowCv.height !== gh) { glowCv = document.createElement('canvas'); glowCv.width = gw; glowCv.height = gh; glowCtx = glowCv.getContext('2d'); }
+        sctx.save(); sctx.imageSmoothingEnabled = true;
+        for (const [bl, al] of [[0.75, 0.9], [1.75, 0.6]]) {
+          glowCtx.clearRect(0, 0, gw, gh); glowCtx.filter = `blur(${bl}px)`; glowCtx.imageSmoothingEnabled = true; glowCtx.drawImage(rCv, 0, 0, gw, gh); glowCtx.filter = 'none';
+          sctx.globalAlpha = al; sctx.drawImage(glowCv, 0, 0, SW, SH);
+        }
+        sctx.restore(); }
       sctx.save(); sctx.globalCompositeOperation = 'lighter'; sctx.globalAlpha = 0.35; sctx.drawImage(rCv, 0, 0); sctx.restore();
       sctx.drawImage(rCv, 0, 0);
     }
@@ -3921,16 +3943,18 @@ const CR2 = (() => {
   // ---------- 보관함 피젯 스피너: 뽑은 코인을 생각 없이 빙글빙글 ----------
   const dCv = document.getElementById('dCv'), dctx = dCv.getContext('2d'), fHint = document.getElementById('fHint');
   // 피젯 화면: 동전 주변 전체가 터치 영역. 메인과 같은 도트 배율로 그림
-  let PF = 5, FW = CWc, FH = CHc, fposX = 0, fposY = 0, ftgtX = 0, ftgtY = 0;
+  let PF = 5, FW = CWc, FH = CHc, fposX = 0, fposY = 0, ftgtX = 0, ftgtY = 0, fCY = CHc / 2;
   function sizeFidget() {
     const st = vDetail.getBoundingClientRect();   // 화면 전체를 쓰고 코인은 화면 정가운데
     PF = P;     // 피젯 코인 크기 = 메인과 같은 크기 (위치만 화면 정가운데)
     FW = Math.max(CWc, Math.floor(st.width * DPR / PF)); FH = Math.max(CHc, Math.floor(st.height * DPR / PF));
     dCv.width = FW; dCv.height = FH; dCv.style.width = FW * PF / DPR + 'px'; dCv.style.height = FH * PF / DPR + 'px';
+    // v78: 피젯 코인 높이 = 메인 랜덤 코인(화면 위쪽 약 1/3)보다 조금 아래 → 화면 높이의 40% 지점 (정가운데보다 위)
+    fCY = clamp(Math.round(FH * 0.40), R + 4, FH / 2);
   }
   function fFinger(e) {
-    const r = dCv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * FW - FW / 2, y = (e.clientY - r.top) / r.height * FH - FH / 2;
-    ftgtX = clamp(x, -(FW / 2 - R - 2), FW / 2 - R - 2); ftgtY = clamp(y, -(FH / 2 - R - 2), FH / 2 - R - 2);
+    const r = dCv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * FW - FW / 2, y = (e.clientY - r.top) / r.height * FH - fCY;
+    ftgtX = clamp(x, -(FW / 2 - R - 2), FW / 2 - R - 2); ftgtY = clamp(y, -(fCY - R * 0.3), FH - fCY - R - 2);   // v78: 위로는 화면 맨 위까지 (코인이 살짝 걸칠 만큼) 올라감
   }
   let fQ = FRONT.slice(), fW = [0, 0], ftW = [0, 0], fDrag = false, fLX = 0, fLY = 0, fLT = 0, fAcc = 0, fCross = 0;
   let fLook = null, fLastSig = '', fSpWas = false;
@@ -3964,7 +3988,7 @@ const CR2 = (() => {
   }
   function sparkDraw() {
     if (!fSp.length) return;
-    const cx = Math.round(FW / 2 + fposX), cy = Math.round(FH / 2 + fposY);   // 동전 위치만 따라감
+    const cx = Math.round(FW / 2 + fposX), cy = Math.round(fCY + fposY);   // 동전 위치만 따라감
     for (const s of fSp) {
       const sx = Math.round(cx + s.x), sy = Math.round(cy + s.y);
       if (sx < 6 || sy < 6 || sx > FW - 6 || sy > FH - 6) continue;              // 피젯 화면 밖(버튼 쪽)으로는 안 그림
@@ -3994,10 +4018,10 @@ const CR2 = (() => {
   }
   function fidgetDraw() {
     const t0 = performance.now(), img = fidgetCoin(); dctx.clearRect(0, 0, FW, FH);
-    const cx0 = Math.round(FW / 2 - CWc / 2 + fposX), cy0 = Math.round(FH / 2 - CHc / 2 + fposY);
+    const cx0 = Math.round(FW / 2 - CWc / 2 + fposX), cy0 = Math.round(fCY - CHc / 2 + fposY);
     if (img !== coinCv) { GLR.blit(dctx, cx0, cy0); GLC.note(performance.now() - t0, fLook); sparkDraw(); return; }   // WebGL: 코인 + 왕관이 한 그림에 다 있음
     dctx.drawImage(img, cx0, cy0);
-    if (drawCrownFor(fLook, fQ, 1)) { const S = crownCv.width; dctx.drawImage(crownCv, Math.round(FW / 2 - S / 2 + fposX), Math.round(FH / 2 - S / 2 + fposY)); }   // 특별 코인 왕관도 같이 돎
+    if (drawCrownFor(fLook, fQ, 1)) { const S = crownCv.width; dctx.drawImage(crownCv, Math.round(FW / 2 - S / 2 + fposX), Math.round(fCY - S / 2 + fposY)); }   // 특별 코인 왕관도 같이 돎
     if (fImg.fresh) fLook._cpuMs = Math.min(fLook._cpuMs || 1e9, performance.now() - t0);   // 이 코인의 CPU 한 장 시간 (WebGL 이 이보다 느리면 이 코인은 CPU)
     sparkDraw();
   }
@@ -4763,7 +4787,18 @@ void main(){
         const step = () => { const t0 = performance.now(); while (warm.length && performance.now() - t0 < 10) { const L = lookOf(warm.shift()); try { L.sp && L.sp.arcMask && L.sp.arcMask(); if (L.crown) crownSpriteOf(L); } catch (e) {} } if (warm.length) iconIdle(step); };
         iconIdle(step); setTimeout(() => GLC.check(), 1500); }, 800); };
     paintUI(); const ready = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('900 20px MCK', '가A1'), document.fonts.load('700 20px MCKB', '가A1'), document.fonts.load('10px CoinPixel', 'No.0')]) : Promise.resolve();
-    ready.then(() => { ptCache.clear(); paintUI(); requestAnimationFrame(() => requestAnimationFrame(bootOff)); }).catch(bootOff); setTimeout(bootOff, 2500); }
+    const warmUp = () => {                                                  // v78: 시작 화면 동안 코인 그리기를 미리 몇 번 돌려 둠 → 첫 회전·첫 뽑기가 안 버벅임
+      try { const qs = [[1, 0, 0, 0], qAxis([0, 1, 0], 0.7), qAxis([1, 0, 0], 0.9), qAxis([0.6, 0.8, 0], 1.6), qAxis([0, 1, 0], 2.4), qAxis([1, 0, 0], 3.0)];
+        for (const q of qs) renderCoin(1, q, true);
+        for (const q of qs.slice(0, 3)) renderCoin(1, q, true, PAL.map(c => c.map(x => Math.round(x + (255 - x) * 0.5))), OUTLINE);
+        const L = lookOf(1234567891);
+        for (const q of [FRONT, qAxis([0, 1, 0], Math.PI), qAxis([0, 1, 0], 1.2)]) renderCoin(1, q, false, L.pal, L.outline, L.mask, L.side, L.gem, L.front, L.shape, L.edge, L.sp);
+      } catch (e) {}
+      mainKey = '';                                                         // 예열하며 덮어쓴 그림은 다시 그리게
+    };
+    addEventListener('pointerdown', () => { try { audio(); } catch (e) {} }, { once: true, capture: true });   // 첫 터치 때 소리 장치를 미리 켜 둠
+    const finish = () => { warmUp(); const wait = Math.max(0, 1600 - performance.now()); /* 로고는 앱을 켠 뒤 최소 1.6초 보여 줌 */ setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(bootOff)), wait); };
+    ready.then(() => { ptCache.clear(); paintUI(); finish(); }).catch(finish); setTimeout(bootOff, 3500); }
 })();
 </script>
 
